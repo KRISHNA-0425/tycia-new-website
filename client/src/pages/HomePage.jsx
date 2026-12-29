@@ -31,8 +31,8 @@ const DIFF_DETAILS = {
     meta: "TYCIA Incubator Principle",
     title: "Proximate leaders are the protagonists.",
     body: [
-      "Rather than parachuting external blueprints into communities, TYCIA invests early in people with lived proximity to the challenge—former prisoners, border-village youth, Korku educators, and first-generation college students.",
-      "TYCIA provides the institutional scaffolding—legal hosting, seed grants, financial stewardship, and partner networks—so proximate leaders govern the initiatives they start.",
+      "We invest early in people with lived proximity—former prisoners, border-village youth, Korku educators, and first-generation students.",
+      "TYCIA provides legal hosting, seed grants, financial stewardship, and networks so proximate leaders govern what they build.",
     ],
     link: { to: "/about", label: "Read our Theory of Change" },
   },
@@ -40,8 +40,8 @@ const DIFF_DETAILS = {
     meta: "Mobilised Since 2010",
     title: "USD $5M+ deployed across India.",
     body: [
-      "Since October 2010, TYCIA has mobilised and deployed over USD $5M across charitable philanthropy, fellowships, corporate partnerships, and earned revenue across direct-to-community models.",
-      "Funding flows patiently to stage-zero ideas and long-horizon institution building rather than short single-cycle reporting.",
+      "Since 2010, TYCIA has deployed over USD $5M across philanthropy, fellowships, CSR partnerships, and earned revenue.",
+      "Patient funding flows to stage-zero ideas and long-term institution building.",
     ],
     link: { to: "/partner", label: "Explore institutional partnerships" },
   },
@@ -49,15 +49,15 @@ const DIFF_DETAILS = {
     meta: "Institutional Capacity",
     title: "56 full-time staff & 100+ grassroots practitioners.",
     body: [
-      "Across New Delhi headquarters, prison reformation hubs in North India, rural schools in Madhya Pradesh, and enterprise cells in North Kashmir, TYCIA operates through grounded field practitioners—including programme alumni who now lead core functions.",
+      "Across Delhi, North India prison hubs, MP rural schools, and North Kashmir, TYCIA operates through grounded practitioners—including alumni leading core functions.",
     ],
     link: { to: "/people", label: "Meet the Changemakers & Team" },
   },
   prison: {
     meta: "Reimagining Criminal Justice",
-    title: "11,500+ incarcerated & formerly incarcerated lives reached.",
+    title: "11,500+ incarcerated & released lives reached.",
     body: [
-      "Co-created in 2017 alongside Delhi Prisons (Tihar), the Second Chance ecosystem spans the Second Chance Fellowship, Project Unlearn, Kunji Helpline, Better Life Prison School, Project Rihai, Alternative Learning Track (ALT), and Eco Reform.",
+      "Co-created in 2017 with Delhi Prisons, the Second Chance ecosystem spans Second Chance Fellowship, Project Unlearn, Kunji, Better Life Prison School, Rihai, ALT, and Eco Reform.",
     ],
     link: { to: "/theme?theme=criminal-justice", label: "Explore Reimagining Criminal Justice" },
   },
@@ -65,7 +65,7 @@ const DIFF_DETAILS = {
     meta: "Reimagining Education",
     title: "6,000+ students & 42 replication sites.",
     body: [
-      "Founded in Dwarka in 2010 as TYCIA’s first programme, Pathshala pioneered bridge education and dignity-first mainstreaming—creating 42 community replication sites and nurturing alumni like Ankit, who rose from a student to TYCIA’s Finance Head.",
+      "Founded in Dwarka in 2010, Pathshala pioneered bridge education—inspiring 42 replication sites and nurturing alumni like Ankit, now TYCIA’s Finance Head.",
     ],
     link: { to: "/initiative?id=pathshala", label: "View Pathshala profile" },
   },
@@ -73,7 +73,7 @@ const DIFF_DETAILS = {
     meta: "Reimagining Regions of Conflict",
     title: "200+ enterprises across Kupwara & border villages.",
     body: [
-      "Project Jazba builds hyper-local entrepreneurship, livelihood cafes, and institutional dignity along North Kashmir’s border regions—reaching 8,000+ residents between 2021 and 2026.",
+      "Project Jazba builds local enterprises, cafes, and community dignity along North Kashmir’s border—reaching 8,000+ residents since 2021.",
     ],
     link: { to: "/initiative?id=project-jazba", label: "View Project Jazba profile" },
   },
@@ -143,8 +143,7 @@ export default function HomePage() {
     <>
       {/* Pure White Announcement Ribbon */}
       <div className="apple-ribbon">
-        Fifteen years of backing courage close to the ground — from Tihar prison cells to
-        Kashmir&rsquo;s border villages.{" "}
+        15+ years backing frontline leaders — from Tihar prisons to Kashmir&rsquo;s border villages.{" "}
         <Link to="/portfolio">Explore all 18 initiatives &rsaquo;</Link>
       </div>
 

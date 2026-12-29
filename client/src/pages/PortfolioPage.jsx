@@ -25,8 +25,8 @@ export default function PortfolioPage() {
       num: "01",
       title: "Reimagining Access to Education",
       paragraphs: [
-        "TYCIA designs education for children and young people whom mainstream schooling often fails to reach: children of migrant workers, girls in government schools, children in Himalayan villages, and young people in prisons and urban settlements. Each model begins with how learners live and what they will need next.",
-        "We build future readiness through skills, exposure and STEM learning, with mentoring, career guidance and scholarships for girls. Our alternative schools serve girls and mountain communities, with room for music, meditation and mindfulness. Learning in prisons and neighbourhoods works to break cycles of crime and gender-based violence, while travel and exchange help young people grow into leaders and global citizens.",
+        "Context-first education for migrant children, government-school girls, Himalayan villages, and youth in prisons.",
+        "We build future readiness through STEM mentoring, scholarships, alternative schools, and leadership exchange.",
       ],
       heroImage: eduTheme.heroImage,
       themeHref: "/theme?theme=education",
@@ -38,8 +38,8 @@ export default function PortfolioPage() {
       num: "02",
       title: conflictTheme.title,
       paragraphs: [
-        "Project Jazba addresses how communities living along the Line of Control in North Kashmir shaped by generational trauma, surveillance, and exclusion can rebuild identity and agency through local enterprise. The initiative identifies young people and women who wish to lead change within their own villages and supports them to design solution rooted in dignity and ownership.",
-        "Jazba integrates direct capital support, three-stage enterprise training (startup, scale-up, sustainability), mental health support, and market linkages—demonstrating how economic empowerment and psychological restoration can work together in conflict-affected settings. All models are designed to be adaptable by local institutions and state programs.",
+        "Project Jazba equips youth and women along North Kashmir’s Line of Control to build village-owned enterprises.",
+        "It pairs direct capital, 3-stage enterprise training, mental health care, and market linkages.",
       ],
       heroImage: conflictTheme.heroImage,
       themeHref: "/theme?theme=conflict",
@@ -51,8 +51,8 @@ export default function PortfolioPage() {
       num: "03",
       title: cjTheme.title,
       paragraphs: [
-        "India's prisons are meant to reform and rehabilitate, yet most solutions are designed by people who have never lived inside them. Since 2017, TYCIA has been changing that, supporting people with lived experience of incarceration to lead, alongside young professionals, in identifying problems and building solutions.",
-        "These models span learning spaces inside prisons, technology-enabled legal aid, peer mental health support, post-release guidance and work with men to prevent violence against women. Fellows also take on bail barriers, prisoners' rights and more humane prison design. The aim is to prove each model on the ground so that prison departments can adopt and sustain it.",
+        "Since 2017, TYCIA has backed people with lived experience of incarceration to lead prison reform alongside young professionals.",
+        "Models span prison schools, legal aid, mental health, post-release helplines, and prevention work with men.",
       ],
       heroImage: cjTheme.heroImage,
       themeHref: "/theme?theme=criminal-justice",
@@ -89,9 +89,8 @@ export default function PortfolioPage() {
             <span className="muted">Ideas born on the frontlines, built to stand on their own.</span>
           </h1>
           <p className="lead">
-            Across 15+ years, TYCIA has founded, co-created, and incubated 18 initiatives spanning
-            prison yards, Kashmir&rsquo;s borderlands, tribal schools, and STEM classrooms. Explore
-            by three <em>Reimagining</em> themes or filter by stage and geography.
+            18 initiatives incubated across prisons, Kashmir&rsquo;s borderlands, tribal schools,
+            and STEM classrooms. Explore by theme or filter by stage and geography.
           </p>
         </div>
       </section>

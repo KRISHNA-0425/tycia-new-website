@@ -80,9 +80,8 @@ export default function AboutPage() {
             <span className="muted">An institution built around the leaders closest to the crisis.</span>
           </h1>
           <p className="lead">
-            Since October 2010, TYCIA (Turn Your Concern Into Action) Foundation has moved from
-            front-row empathy to patient institution-building—backing proximate leaders with the
-            trust, capital, and systems to build enduring social change.
+            Since 2010, TYCIA (Turn Your Concern Into Action) Foundation has backed proximate
+            leaders with the trust, capital, and systems to build lasting social change.
           </p>
         </div>
       </section>
@@ -96,25 +95,22 @@ export default function AboutPage() {
               <span className="muted">From a restless Dwarka classroom spark to a multi-state incubator.</span>
             </h2>
             <p style={{ marginTop: "0.9rem", color: "var(--apple-muted)" }}>
-              TYCIA began in October 2010 out of two college friends&rsquo; disquiet&mdash;Mohit
-              Raj and Saanchi Marwaha&mdash;at seeing migrant children in Dwarka, Delhi shut out of
-              school. Formally registered in 2011 as Turn Your Concern Into Action (TYCIA)
-              Foundation, our first initiative, <em>Pathshala</em>, condensed foundational literacy
-              so children could step into age-appropriate classrooms without stigma.
+              TYCIA began in October 2010 when Mohit Raj and Saanchi Marwaha saw migrant children in
+              Dwarka, Delhi shut out of school. Registered in 2011, our first initiative,{" "}
+              <em>Pathshala</em>, condensed foundational learning so children could enter
+              age-appropriate classrooms.
             </p>
             <p style={{ color: "var(--apple-muted)" }}>
-              Over 15 years, TYCIA evolved from running direct community work into incubating
-              people-led institutions inside prison yards, conflict-affected border villages, tribal
-              belts, and urban government schools.
+              Over 15 years, TYCIA grew into an incubator backing people-led institutions inside
+              prisons, border villages, tribal belts, and government schools.
             </p>
             <h3 style={{ marginTop: "1.75rem", marginBottom: "0.6rem", color: "var(--apple-wine)" }}>
-              Why Back Proximate Leaders Instead of Top-Down Models?
+              Why Back Proximate Leaders?
             </h3>
             <p style={{ color: "var(--apple-muted)" }}>
-              The people living through exclusion hold sharper diagnostic insight and deeper
-              accountability than outside consultants&mdash;yet rarely receive patient stage-zero
-              capital or institutional scaffolding. TYCIA exists to hold that scaffolding while
-              they lead.
+              People living through exclusion hold sharper insight and deeper accountability than
+              outside consultants&mdash;yet rarely get stage-zero capital. TYCIA holds the
+              institutional scaffolding while they lead.
             </p>
 
             <div className="story-stat-strip" aria-label="TYCIA cumulative growth highlights">
@@ -137,10 +133,8 @@ export default function AboutPage() {
                 What Comes Next &mdash; <span style={{ color: "#ff8cc2" }}>And Much More to Come</span>
               </h3>
               <p>
-                We are just getting started: deepening rural entrepreneurship across conflict
-                corridors, taking second-chance prison fellowships to new Indian states, scaling
-                girl-led STEM classrooms, and mentoring first-generation alumni into independent
-                institution builders.
+                Deepening border-region enterprises, expanding second-chance prison fellowships
+                nationwide, scaling girls&rsquo; STEM classrooms, and backing alumni founders.
               </p>
             </div>
           </div>
@@ -155,42 +149,42 @@ export default function AboutPage() {
                 <div className="timeline-year">2010–2011</div>
                 <strong>Founding &amp; Pathshala Launch</strong>
                 <p style={{ fontSize: "0.86rem", color: "var(--ink-secondary)", margin: "0.2rem 0 0" }}>
-                  Initiated Pathshala bridge centres in Dwarka (2010); formally registered TYCIA Foundation in 2011.
+                  Launched Pathshala in Dwarka (2010); registered TYCIA Foundation in 2011.
                 </p>
               </div>
               <div className="timeline-item">
                 <div className="timeline-year">2015–2016</div>
-                <strong>Rural, Tribal &amp; Youth Leadership Expansion</strong>
+                <strong>Rural, Tribal &amp; Youth Expansion</strong>
                 <p style={{ fontSize: "0.86rem", color: "var(--ink-secondary)", margin: "0.2rem 0 0" }}>
-                  Piloted Social Farm with 400+ Korku farmers in Madhya Pradesh, launched Youth Leadership Collective &amp; Pagdandi Yatra, and led 3-month Nepal Earthquake relief.
+                  Piloted Social Farm in MP, launched Leadership Collective &amp; Pagdandi Yatra, and led Nepal Earthquake relief.
                 </p>
               </div>
               <div className="timeline-item">
                 <div className="timeline-year">2017–2019</div>
                 <strong>Incubating Justice Reform</strong>
                 <p style={{ fontSize: "0.86rem", color: "var(--ink-secondary)", margin: "0.2rem 0 0" }}>
-                  Co-created Project Second Chance with Sudhir Yadav, IPS (2017) and launched Project Unlearn after studying 300 incarcerated men (2018), alongside Kunji helpline &amp; Better Life Prison School.
+                  Co-created Project Second Chance (2017), launched Project Unlearn (2018), Kunji helpline &amp; BLPS.
                 </p>
               </div>
               <div className="timeline-item">
                 <div className="timeline-year">2020–2021</div>
-                <strong>Pandemic Response &amp; Kashmir Border Enterprise</strong>
+                <strong>Pandemic Response &amp; Kashmir Enterprise</strong>
                 <p style={{ fontSize: "0.86rem", color: "var(--ink-secondary)", margin: "0.2rem 0 0" }}>
-                  Deployed 11 COVID-19 interventions &amp; APV smart classrooms; co-founded Project Jazba along North Kashmir&rsquo;s Line of Control (2021).
+                  Delivered 11 COVID-19 interventions &amp; APV smart classrooms; co-founded Project Jazba in North Kashmir.
                 </p>
               </div>
               <div className="timeline-item">
                 <div className="timeline-year">2022–2026</div>
-                <strong>Wings for HER &amp; Global Philanthropy Sister Platform</strong>
+                <strong>Wings for HER &amp; Global Philanthropy</strong>
                 <p style={{ fontSize: "0.86rem", color: "var(--ink-secondary)", margin: "0.2rem 0 0" }}>
-                  Launched Delhi STEM programme (Unnati / Wings for HER) and US 501(c)(3) sister platform Fundable Inc., surpassing 11,500+ justice-impacted lives.
+                  Launched Delhi STEM programme and US 501(c)(3) sister platform Fundable Inc., reaching 11,500+ justice-impacted lives.
                 </p>
               </div>
               <div className="timeline-item timeline-item--future">
                 <div className="timeline-year">2026 &amp; Beyond</div>
                 <strong>The Next Decade &mdash; And Much More to Come</strong>
                 <p style={{ fontSize: "0.86rem", color: "var(--apple-ink)", margin: "0.25rem 0 0" }}>
-                  Expanding conflict-zone micro-enterprises, multiplying prison-to-entrepreneurship fellowships nationwide, scaling STEM pipelines for young women, and seeding tomorrow&rsquo;s proximate founders yet to step forward.
+                  Scaling conflict-zone enterprises, prison-to-entrepreneurship fellowships, girls&rsquo; STEM pipelines, and tomorrow&rsquo;s proximate founders.
                 </p>
               </div>
             </div>
@@ -205,21 +199,21 @@ export default function AboutPage() {
             <div className="prop-box" style={{ padding: "1.5rem" }}>
               <h3>Our Mission</h3>
               <p style={{ marginTop: "0.65rem", fontSize: "0.93rem", color: "var(--ink-secondary)" }}>
-                To back proximate leaders and build equitable systems where communities gain access to quality education, justice, healthcare, and dignified livelihoods—realising their full potential while narrowing structural inequalities.
+                Back proximate leaders and build equitable systems in education, justice, healthcare, and dignified livelihoods.
               </p>
             </div>
             <div className="prop-box" style={{ padding: "1.5rem" }}>
               <h3>Our Vision</h3>
               <p style={{ marginTop: "0.65rem", fontSize: "0.93rem", color: "var(--ink-secondary)" }}>
-                A society where change is designed and led by the people closest to the challenge, with institutions following community agency rather than charity or control.
+                A society where change is designed and led by people closest to the challenge, with institutions following community agency.
               </p>
             </div>
             <div className="prop-box highlight" style={{ padding: "1.5rem" }}>
               <h3>Theory of Change</h3>
               <p style={{ marginTop: "0.65rem", fontSize: "0.93rem", color: "var(--ink-primary)" }}>
-                When proximate leaders receive the right combination of{" "}
+                When proximate leaders receive{" "}
                 <strong>trust, catalytic capital, capability, networks, and institutional backing</strong>,
-                they build durable solutions that strengthen communities and can be adopted at scale.
+                they build durable solutions that scale.
               </p>
             </div>
           </div>

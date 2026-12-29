@@ -21,8 +21,8 @@ export default function HowWeIncubatePage() {
             <span className="muted">From a restless local spark to an independent movement.</span>
           </h1>
           <p className="lead">
-            We deliver patient relational trust, catalytic seed capital, and everyday operational
-            scaffolding&mdash;never cookie-cutter accelerator slide decks or short-cycle hype.
+            Patient trust, seed capital, and everyday operational scaffolding&mdash;never
+            cookie-cutter accelerator slide decks.
           </p>
         </div>
       </section>
@@ -36,8 +36,7 @@ export default function HowWeIncubatePage() {
               <span className="muted">From deep field discovery to durable transition &amp; scale.</span>
             </h2>
             <p className="lead" style={{ marginTop: "0.4rem" }}>
-              Each initiative moves at the pace its terrain demands&mdash;whether inside a Delhi
-              prison, a Kupwara village, or a government school.
+              Every initiative moves at the pace its terrain demands.
             </p>
           </div>
 
@@ -101,8 +100,7 @@ export default function HowWeIncubatePage() {
               <span className="muted">What TYCIA puts behind a founder&rsquo;s lived mastery.</span>
             </h2>
             <p className="lead" style={{ marginTop: "0.4rem" }}>
-              Practical legal, financial, fundraising, and strategic capabilities unlocked when
-              leaders take charge.
+              Practical legal, financial, and strategic capabilities unlocked when leaders take charge.
             </p>
           </div>
 
@@ -147,9 +145,8 @@ export default function HowWeIncubatePage() {
               Grounded in <span style={{ color: "#ff7ab8" }}>real delivery,</span> not open-call hype.
             </h2>
             <p className="lead" style={{ marginTop: "0.65rem", marginBottom: 0 }}>
-              TYCIA works through field immersion, co-creation, and long-term relationships. If
-              you are a community leader with a grounded idea—or an institution wanting to co-invest
-              in proximate leadership—let&rsquo;s start a conversation.
+              TYCIA works through field immersion and long-term relationships. Have a grounded idea
+              or want to co-invest in proximate leadership? Let&rsquo;s talk.
             </p>
           </div>
           <div className="btn-group">
