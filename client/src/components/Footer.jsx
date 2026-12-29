@@ -101,7 +101,7 @@ export default function Footer() {
                 </a>
                 <a
                   className="footer-social-btn"
-                  href="https://twitter.com/tycia_1"
+                  href="https://x.com/tycia_1"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="TYCIA X"
@@ -112,7 +112,7 @@ export default function Footer() {
                 </a>
                 <a
                   className="footer-social-btn"
-                  href="https://www.linkedin.com/company/projectsecondchance/"
+                  href="https://www.linkedin.com/company/tycia-foundation/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="TYCIA LinkedIn"
