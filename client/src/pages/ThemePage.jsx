@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { TYCIA_DATA } from "../data/tyciaData";
 import InitiativeCard from "../components/InitiativeCard";
+import TyciaCornerLogo from "../components/TyciaCornerLogo";
 
 export default function ThemePage() {
   const [searchParams] = useSearchParams();
@@ -116,6 +117,7 @@ export default function ThemePage() {
           <article className="leader-feature">
             <div className="leader-photo">
               <img src={t.heroImage} alt={`${t.title} documentary photograph`} />
+              <TyciaCornerLogo />
             </div>
             <div className="leader-content">
               <div className="tag-row" style={{ marginBottom: "0.85rem" }}>

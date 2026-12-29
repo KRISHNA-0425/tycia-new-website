@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { TYCIA_DATA } from "../data/tyciaData";
+import TyciaCornerLogo from "../components/TyciaCornerLogo";
 
 export default function InitiativePage() {
   const [searchParams] = useSearchParams();
@@ -60,6 +61,7 @@ export default function InitiativePage() {
               style={{ aspectRatio: "16/10" }}
             >
               <img src={item.image} alt={item.imageAlt} />
+              <TyciaCornerLogo />
             </div>
           </div>
         </div>

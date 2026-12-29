@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { TYCIA_DATA } from "../data/tyciaData";
 import { formatDomain } from "../utils/format";
 import OscillatoryShelf from "../components/OscillatoryShelf";
+import TyciaCornerLogo from "../components/TyciaCornerLogo";
 
 const CARD_META = {
   "project-jazba": { isDark: true, bg: "#14181c" },
@@ -267,6 +268,7 @@ export default function HomePage() {
                 </div>
                 <div className="apple-card-media">
                   <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                  <TyciaCornerLogo />
                 </div>
                 {item.externalUrl && (
                   <a
@@ -312,6 +314,7 @@ export default function HomePage() {
             </div>
             <div className="apple-card-media">
               <img src="/assets/img/korku-1.jpg" alt="Grassroots field collaboration" loading="lazy" />
+              <TyciaCornerLogo />
             </div>
             <span className="apple-card-circle" aria-hidden="true">
               {ARROW_SVG}
@@ -498,6 +501,7 @@ export default function HomePage() {
                 loading="lazy"
                 style={{ objectPosition: "center 35%" }}
               />
+              <TyciaCornerLogo />
             </div>
             <span className="apple-card-circle" aria-hidden="true">
               {ARROW_SVG}
@@ -530,6 +534,7 @@ export default function HomePage() {
                 </div>
                 <div className="apple-card-media">
                   <img src={cfg.img} alt={post.title} loading="lazy" />
+                  <TyciaCornerLogo />
                 </div>
                 <span className="apple-card-circle" aria-hidden="true">
                   {PLUS_SVG}
