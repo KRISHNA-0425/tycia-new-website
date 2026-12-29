@@ -55,9 +55,8 @@ export default function PeoplePage() {
             <span className="muted">Change lasts when led by people closest to the issue.</span>
           </h1>
           <p className="lead">
-            Former prisoners, Pathshala alumni turned stewards, grassroots practitioners,
-            co-founders, and advisors&mdash;portrayed with consent-led dignity, never as passive
-            beneficiaries.
+            Former prisoners, Pathshala alumni, field practitioners, co-founders, and advisors&mdash;portrayed
+            with dignity, never as passive beneficiaries.
           </p>
         </div>
       </section>
@@ -71,8 +70,7 @@ export default function PeoplePage() {
               <span className="muted">Turning lived experience into enduring institutions.</span>
             </h2>
             <p className="lead" style={{ marginTop: "0.4rem" }}>
-              Leaders who co-founded TYCIA or stepped forward from inside its programmes to govern
-              communities and systems.
+              Leaders who co-founded TYCIA or grew from inside its programmes to steward systems.
             </p>
           </div>
           <div className="cards-grid-4">

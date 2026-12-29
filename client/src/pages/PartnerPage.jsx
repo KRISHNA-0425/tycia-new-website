@@ -45,9 +45,8 @@ export default function PartnerPage() {
             <span className="muted">Combine capital, public systems &amp; lived mastery.</span>
           </h1>
           <p className="lead">
-            When patient institutional partners back leaders rooted in the terrain, small sparks
-            grow into durable social infrastructure. Choose a pathway below or write directly to our
-            Delhi team.
+            When patient partners back leaders rooted in the terrain, small sparks become durable
+            institutions. Choose a pathway or write to our Delhi team.
           </p>
         </div>
       </section>
@@ -65,39 +64,35 @@ export default function PartnerPage() {
             <div className="prop-box" style={{ padding: "1.4rem" }}>
               <h3>1. CSR &amp; Philanthropic Partners</h3>
               <p style={{ margin: "0.5rem 0 0", fontSize: "0.9rem", color: "var(--ink-secondary)" }}>
-                Co-invest in a Reimagining portfolio theme, a priority geography (Kashmir, Delhi
-                NCR, MP), or multi-year core institutional capacity.
+                Co-invest in a portfolio theme, priority region (Kashmir, Delhi NCR, MP), or
+                multi-year core capacity.
               </p>
             </div>
             <div className="prop-box" style={{ padding: "1.4rem" }}>
               <h3>2. Government &amp; Public Institutions</h3>
               <p style={{ margin: "0.5rem 0 0", fontSize: "0.9rem", color: "var(--ink-secondary)" }}>
-                Collaborate on field pilots, prison administration partnerships, school convergence,
-                and scalable public delivery models.
+                Collaborate on field pilots, prison partnerships, school convergence, and public
+                delivery models.
               </p>
             </div>
             <div className="prop-box" style={{ padding: "1.4rem" }}>
               <h3>3. Technical &amp; Knowledge Partners</h3>
               <p style={{ margin: "0.5rem 0 0", fontSize: "0.9rem", color: "var(--ink-secondary)" }}>
-                Contribute curriculum design, empirical M&amp;E research, legal/policy expertise,
-                technology platforms, and impact evaluation.
+                Contribute curriculum design, M&amp;E research, legal/policy expertise, and
+                technology.
               </p>
             </div>
             <div className="prop-box" style={{ padding: "1.4rem" }}>
               <h3>4. Mentors &amp; Practitioners</h3>
               <p style={{ margin: "0.5rem 0 0", fontSize: "0.9rem", color: "var(--ink-secondary)" }}>
-                Walk alongside proximate initiative leaders with specialist coaching in enterprise
-                finance, mental health, or communications.
+                Coach proximate leaders in enterprise finance, mental health, or communications.
               </p>
             </div>
             <div className="prop-box highlight" style={{ padding: "1.4rem" }}>
               <h3>5. Community Leaders &amp; Changemakers</h3>
               <p style={{ margin: "0.5rem 0 0", fontSize: "0.9rem", color: "var(--ink-primary)" }}>
-                Share a locally rooted idea or request an exploratory conversation.{" "}
-                <em>
-                  (Note: TYCIA currently engages through field relationships rather than a formal
-                  open cohort application.)
-                </em>
+                Share a locally rooted idea or start an exploratory conversation.{" "}
+                <em>(TYCIA engages via field relationships rather than open cohorts.)</em>
               </p>
             </div>
           </div>

@@ -64,8 +64,8 @@ export default function InsightsPage() {
             <span className="muted">Dispatches from classrooms, prison yards, and border cafes.</span>
           </h1>
           <p className="lead">
-            Field voices, honest accounts of what broke as well as what scaled, and research essays
-            on how philanthropy and public systems can better back proximate leaders.
+            Field voices, honest learnings from what broke and what scaled, and essays on backing
+            proximate leaders.
           </p>
           <div className="btn-group" style={{ marginTop: "1.4rem" }}>
             {FILTER_TYPES.map((type) => (

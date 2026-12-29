@@ -15,9 +15,8 @@ export default function SupportPage() {
           </div>
           <h1>Trust-based backing for proximate leaders.</h1>
           <p className="lead">
-            Unrestricted institutional support allows TYCIA to provide early catalytic capital,
-            mentoring, governance guardrails, and rapid crisis accompaniment before initiatives
-            qualify for traditional institutional grants.
+            Unrestricted support funds early seed capital, mentoring, and governance before
+            initiatives qualify for traditional grants.
           </p>
         </div>
       </section>
@@ -27,14 +26,12 @@ export default function SupportPage() {
           <article className="prop-box highlight" style={{ padding: "1.65rem" }}>
             <h2>Support TYCIA Institutionally (India)</h2>
             <p style={{ marginTop: "0.65rem", color: "var(--ink-primary)" }}>
-              Flexible institutional contributions strengthen TYCIA&rsquo;s core incubation team
-              (56 full-time staff), M&amp;E learning, compliance infrastructure, and seed support
-              across all four Reimagining themes.
+              Flexible institutional gifts strengthen TYCIA&rsquo;s core incubation team (56
+              staff), M&amp;E learning, compliance, and seed grants across all four themes.
             </p>
             <p style={{ fontSize: "0.88rem", color: "var(--ink-secondary)" }}>
-              <em>Pre-launch note:</em> Verified Indian payment gateway (PayU/Razorpay/UPI) and
-              NEFT/RTGS bank details are undergoing final finance sign-off before replacing legacy
-              links.
+              <em>Note:</em> Verified Indian payment gateway and NEFT/RTGS details are undergoing
+              final finance sign-off.
             </p>
             <div className="btn-group" style={{ marginTop: "1rem" }}>
               <a
@@ -85,9 +82,8 @@ export default function SupportPage() {
           <div className="section-header-stack">
             <h2>Compliance, Statutory Disclosures &amp; Reporting</h2>
             <p className="lead" style={{ marginTop: "0.4rem" }}>
-              Following TYCIA&rsquo;s transparency standards, statutory registrations and financial
-              reports are published here only after current validity is verified by our finance and
-              compliance team.
+              Statutory registrations and audited reports are published here after finance team
+              verification.
             </p>
           </div>
 

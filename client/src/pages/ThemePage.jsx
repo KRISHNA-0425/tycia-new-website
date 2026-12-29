@@ -81,8 +81,7 @@ export default function ThemePage() {
                 <div>
                   <h2>Other Prison Reform &amp; Reintegration Initiatives</h2>
                   <p className="lead" style={{ marginTop: "0.4rem", marginBottom: 0 }}>
-                    Complementary schools, helplines, legal aid, and restorative interventions
-                    nested within the criminal justice ecosystem.
+                    Complementary schools, helplines, legal aid, and restorative pilots.
                   </p>
                 </div>
               </div>
@@ -98,8 +97,7 @@ export default function ThemePage() {
                 <div>
                   <h2>Initiatives Under {t.title}</h2>
                   <p className="lead" style={{ marginTop: "0.4rem", marginBottom: 0 }}>
-                    Select any card for a complete profile, TYCIA&rsquo;s contribution, verified
-                    indicators, and external microsite links.
+                    Select any card for its full profile, TYCIA&rsquo;s role, and impact metrics.
                   </p>
                 </div>
               </div>
