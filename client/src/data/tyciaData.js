@@ -905,7 +905,7 @@ export const TYCIA_DATA = {
         role: "AI Developer",
         bio: "Handles AI engineering and intelligent automation at TYCIA Tech, building data-driven solutions that support TYCIA Foundation's programs.",
         image: "/assets/img/ayush-dixit.jpg",
-        imagePosition: "center 8%",
+        imagePosition: "center 28%",
         category: "TYCIA Tech",
         linkedin: "https://www.linkedin.com/in/ayush-dixit-0b789230b/"
       },
@@ -914,7 +914,7 @@ export const TYCIA_DATA = {
         role: "Full-Stack Developer",
         bio: "Full-stack developer at TYCIA Tech, architecting and maintaining both backend APIs and frontend web applications across TYCIA's platforms.",
         image: "/assets/img/krishna-sinha.jpg",
-        imagePosition: "center 8%",
+        imagePosition: "center 28%",
         category: "TYCIA Tech",
         linkedin: "https://www.linkedin.com/in/krishna-sinha-86097330a/"
       }
