@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+node_modules/
+dist/
+.env
+uploads/
+TYCIA_Website_Architecture_Blueprint.docx.pdf
