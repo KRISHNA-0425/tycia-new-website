@@ -883,23 +883,23 @@ export const TYCIA_DATA = {
       {
         name: "Gagandeep Singh",
         role: "Team Lead",
-        bio: "Team Lead · TYCIA Tech at TYCIA Foundation.",
+        bio: "Team Lead at TYCIA Tech, leading both AI and frontend development. Drives user-facing product experiences and intelligent workflows across TYCIA's digital initiatives.",
         image: "/assets/img/gagandeep-singh.png",
         category: "TYCIA Tech",
         linkedin: "https://www.linkedin.com/in/gagandeep1278/"
       },
       {
         name: "Ayush Dixit",
-        role: "Team Member",
-        bio: "Team Member · TYCIA Tech at TYCIA Foundation.",
+        role: "AI Developer",
+        bio: "Handles AI engineering and intelligent automation at TYCIA Tech, building data-driven solutions that support TYCIA Foundation's programs.",
         image: "/assets/img/ayush-dixit.jpg",
         category: "TYCIA Tech",
         linkedin: "https://www.linkedin.com/in/ayush-dixit-0b789230b/"
       },
       {
         name: "Krishna Sinha",
-        role: "Team Member",
-        bio: "Team Member · TYCIA Tech at TYCIA Foundation.",
+        role: "Full-Stack Developer",
+        bio: "Full-stack developer at TYCIA Tech, architecting and maintaining both backend APIs and frontend web applications across TYCIA's platforms.",
         image: "/assets/img/krishna-sinha.jpg",
         category: "TYCIA Tech",
         linkedin: "https://www.linkedin.com/in/krishna-sinha-86097330a/"
