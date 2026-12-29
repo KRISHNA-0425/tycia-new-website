@@ -46,7 +46,7 @@ function Avatar({ person }) {
         <div className="team-avatar team-avatar--initials">{initials}</div>
       )}
       <span className="tycia-corner-logo tycia-corner-logo--sm" aria-hidden="true">
-        <img src="/assets/logos/tycia-corner-logo.svg" alt="" />
+        <img src="/assets/logos/tycia-corner-logo.png" alt="" />
       </span>
     </div>
   );
@@ -103,7 +103,7 @@ export default function PeoplePage() {
                     }}
                   />
                   <span className="tycia-corner-logo" aria-hidden="true">
-                    <img src="/assets/logos/tycia-corner-logo.svg" alt="" />
+                    <img src="/assets/logos/tycia-corner-logo.png" alt="" />
                   </span>
                 </div>
                 <div className="person-body">

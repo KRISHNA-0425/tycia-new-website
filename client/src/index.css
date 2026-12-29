@@ -677,8 +677,8 @@ a.nav-cta:hover,
 }
 
 .shelf-nav-btn {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: none;
   background: rgba(210, 210, 215, 0.68);
@@ -1947,8 +1947,8 @@ a.nav-cta:hover,
   top: 10px;
   right: 10px;
   z-index: 2;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   background: transparent;
   padding: 0;
   display: inline-flex;
@@ -1967,8 +1967,8 @@ a.nav-cta:hover,
 .tycia-corner-logo--sm {
   top: -4px;
   right: -4px;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   padding: 0;
 }
 
@@ -2113,8 +2113,8 @@ dialog.article-modal::backdrop {
 }
 
 .modal-close {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   background: #e8e8ed;
   border: none;
   border-radius: 50%;

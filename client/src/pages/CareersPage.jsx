@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { getJobOptions, getPublicJobs, resolveImageUrl } from "../utils/careersApi";
+import TyciaCornerLogo from "../components/TyciaCornerLogo";
 
 const PAGE_SIZE = 10;
 
@@ -553,12 +554,14 @@ export default function CareersPage() {
                         {job.images?.length > 0 && (
                           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-2">
                             {job.images.map((img, idx) => (
-                              <img
-                                key={img._id || idx}
-                                src={resolveImageUrl(img.url)}
-                                alt={img.alt || job.title}
-                                className="w-full h-44 object-cover rounded-[14px] border border-black/8"
-                              />
+                              <div key={img._id || idx} className="relative">
+                                <img
+                                  src={resolveImageUrl(img.url)}
+                                  alt={img.alt || job.title}
+                                  className="w-full h-44 object-cover rounded-[14px] border border-black/8"
+                                />
+                                <TyciaCornerLogo />
+                              </div>
                             ))}
                           </div>
                         )}
