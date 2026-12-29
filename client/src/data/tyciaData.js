@@ -686,7 +686,7 @@ export const TYCIA_DATA = {
         bio: "Trustee · Senior Leadership at TYCIA Foundation.",
         image: "/assets/img/saanchi-team.webp",
         category: "Senior Leadership",
-        linkedin: "https://in.linkedin.com/in/saanchi-x-3b8190121"
+        linkedin: "https://www.linkedin.com/in/saanchi-x-3b8190121/"
       },
       {
         name: "Mohit Raj",
@@ -694,7 +694,7 @@ export const TYCIA_DATA = {
         bio: "Trustee · Senior Leadership at TYCIA Foundation.",
         image: "/assets/img/mohit-team.webp",
         category: "Senior Leadership",
-        linkedin: "https://www.linkedin.com/in/mohitraj99"
+        linkedin: "https://www.linkedin.com/in/mohitraj99/"
       },
       {
         name: "Tabish Bilal",
@@ -882,26 +882,26 @@ export const TYCIA_DATA = {
       },
       {
         name: "Gagandeep Singh",
-        role: "Team Member",
-        bio: "Team Member at TYCIA Foundation.",
-        image: "/assets/img/avatar-placeholder.svg",
-        category: "TYCIA Team",
+        role: "Team Lead",
+        bio: "Team Lead · TYCIA Tech at TYCIA Foundation.",
+        image: "/assets/img/gagandeep-singh.png",
+        category: "TYCIA Tech",
         linkedin: "https://www.linkedin.com/in/gagandeep1278/"
       },
       {
         name: "Ayush Dixit",
         role: "Team Member",
-        bio: "Team Member at TYCIA Foundation.",
-        image: "/assets/img/avatar-placeholder.svg",
-        category: "TYCIA Team",
+        bio: "Team Member · TYCIA Tech at TYCIA Foundation.",
+        image: "/assets/img/ayush-dixit.jpg",
+        category: "TYCIA Tech",
         linkedin: "https://www.linkedin.com/in/ayush-dixit-0b789230b/"
       },
       {
         name: "Krishna Sinha",
         role: "Team Member",
-        bio: "Team Member at TYCIA Foundation.",
-        image: "/assets/img/avatar-placeholder.svg",
-        category: "TYCIA Team",
+        bio: "Team Member · TYCIA Tech at TYCIA Foundation.",
+        image: "/assets/img/krishna-sinha.jpg",
+        category: "TYCIA Tech",
         linkedin: "https://www.linkedin.com/in/krishna-sinha-86097330a/"
       }
     ],
