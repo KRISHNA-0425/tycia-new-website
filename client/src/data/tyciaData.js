@@ -920,7 +920,6 @@ export const TYCIA_DATA = {
       }
     ],
     team: [
-      { name: "Gauri Sharma", role: "Lead, Criminal Justice", bio: "MSW (TISS) & PhD (DU); leads curriculum and incarcerated youth programmes.", status: "Verify 2026 role", image: "/assets/img/gauri-team.webp" },
       { name: "Eleena George", role: "Lead, Criminal Justice", bio: "Sociology (AUD); leads contextualised education inside Delhi NCR prisons.", status: "Verify 2026 role", image: "/assets/img/eleena-george.jpg", linkedin: "https://www.linkedin.com/in/eleena-george-763567148/" },
       { name: "Prakash Raikwar", role: "Lead, Community Initiatives", bio: "Leads urban migrant youth, health, sanitation, and street-theatre outreach in Delhi.", status: "Verify 2026 role", image: "/assets/img/prakash-team.webp", linkedin: "https://in.linkedin.com/in/prakash-raikwar-44a5aa389" },
       { name: "Tousif Alishah", role: "Lead, Tribal Rights", bio: "Joined 2018; leads Korku education and tribal livelihoods in Madhya Pradesh.", status: "Verify 2026 role", image: "/assets/img/tousif-team.webp", linkedin: "https://in.linkedin.com/in/tousif-ali-shah-7b5712184" },
