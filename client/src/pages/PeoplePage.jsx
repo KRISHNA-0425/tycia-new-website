@@ -21,19 +21,34 @@ function LinkedinBtn({ person }) {
 }
 
 function Avatar({ person }) {
-  if (person.image) {
-    return (
-      <div className="team-avatar">
-        <img src={person.image} alt={person.name} loading="lazy" />
-      </div>
-    );
-  }
   const initials = person.name
     .split(" ")
     .map((w) => w[0])
     .join("")
     .slice(0, 2);
-  return <div className="team-avatar team-avatar--initials">{initials}</div>;
+
+  return (
+    <div className="team-avatar-wrap">
+      {person.image ? (
+        <div className="team-avatar">
+          <img
+            src={person.image}
+            alt={person.name}
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = "/assets/img/avatar-placeholder.svg";
+            }}
+          />
+        </div>
+      ) : (
+        <div className="team-avatar team-avatar--initials">{initials}</div>
+      )}
+      <span className="tycia-corner-logo tycia-corner-logo--sm" aria-hidden="true">
+        <img src="/assets/logos/tycia-logo.png" alt="" />
+      </span>
+    </div>
+  );
 }
 
 export default function PeoplePage() {
@@ -85,6 +100,9 @@ export default function PeoplePage() {
                       e.currentTarget.src = "/assets/img/avatar-placeholder.svg";
                     }}
                   />
+                  <span className="tycia-corner-logo" aria-hidden="true">
+                    <img src="/assets/logos/tycia-logo.png" alt="" />
+                  </span>
                 </div>
                 <div className="person-body">
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", flexWrap: "wrap" }}>
