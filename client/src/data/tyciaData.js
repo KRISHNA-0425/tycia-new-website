@@ -883,7 +883,7 @@ export const TYCIA_DATA = {
       {
         name: "Gagandeep Singh",
         role: "Team Lead",
-        bio: "Team Lead at TYCIA Tech, leading both AI and frontend development. Drives user-facing product experiences and intelligent workflows across TYCIA's digital initiatives.",
+        bio: "Team Lead at TYCIA Tech, leading both the AI and development teams. Drives intelligent workflows and product delivery across TYCIA's digital initiatives.",
         image: "/assets/img/gagandeep-singh.png",
         category: "TYCIA Tech",
         linkedin: "https://www.linkedin.com/in/gagandeep1278/"
