@@ -35,6 +35,7 @@ function Avatar({ person }) {
             src={person.image}
             alt={person.name}
             loading="lazy"
+            style={{ objectPosition: person.imagePosition || "center 14%" }}
             onError={(e) => {
               e.currentTarget.onerror = null;
               e.currentTarget.src = "/assets/img/avatar-placeholder.svg";
@@ -95,6 +96,7 @@ export default function PeoplePage() {
                   <img
                     src={p.image}
                     alt={p.name}
+                    style={{ objectPosition: p.imagePosition || "center 16%" }}
                     onError={(e) => {
                       e.currentTarget.onerror = null;
                       e.currentTarget.src = "/assets/img/avatar-placeholder.svg";

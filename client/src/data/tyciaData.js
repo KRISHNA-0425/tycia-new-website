@@ -684,6 +684,7 @@ export const TYCIA_DATA = {
         role: "Trustee",
         bio: "Trustee · Senior Leadership at TYCIA Foundation.",
         image: "/assets/img/saanchi-team.webp",
+        imagePosition: "center 10%",
         category: "Senior Leadership",
         linkedin: "https://www.linkedin.com/in/saanchi-x-3b8190121/"
       },
@@ -692,6 +693,7 @@ export const TYCIA_DATA = {
         role: "Trustee",
         bio: "Trustee · Senior Leadership at TYCIA Foundation.",
         image: "/assets/img/mohit-team.webp",
+        imagePosition: "center 10%",
         category: "Senior Leadership",
         linkedin: "https://www.linkedin.com/in/mohitraj99/"
       },
@@ -700,6 +702,7 @@ export const TYCIA_DATA = {
         role: "CEO",
         bio: "CEO · Senior Leadership at TYCIA Foundation.",
         image: "/assets/img/tabish-team.webp",
+        imagePosition: "center 10%",
         category: "Senior Leadership",
         linkedin: "https://www.linkedin.com/in/tabishbilal1991/"
       },
@@ -708,6 +711,7 @@ export const TYCIA_DATA = {
         role: "Director",
         bio: "Director · Senior Leadership at TYCIA Foundation.",
         image: "/assets/img/eleena-george.jpg",
+        imagePosition: "center 38%",
         category: "Senior Leadership",
         linkedin: "https://www.linkedin.com/in/eleena-george-763567148/"
       },
@@ -716,6 +720,7 @@ export const TYCIA_DATA = {
         role: "Program Lead",
         bio: "Program Lead · Jazba and Pathshala at TYCIA Foundation.",
         image: "/assets/img/isha-jauhar.jpg",
+        imagePosition: "center 32%",
         category: "Jazba and Pathshala",
         linkedin: "https://www.linkedin.com/in/isha-jauhar-b38b32213/"
       },
@@ -724,6 +729,7 @@ export const TYCIA_DATA = {
         role: "Program Lead",
         bio: "Program Lead · Project Second Chance - ALT at TYCIA Foundation.",
         image: "/assets/img/shubhra-aswal.jpg",
+        imagePosition: "center 24%",
         category: "Project Second Chance - ALT",
         linkedin: "https://www.linkedin.com/in/shubhra-aswal-0a757114b/"
       },
@@ -732,6 +738,7 @@ export const TYCIA_DATA = {
         role: "People and Culture Lead",
         bio: "People and Culture Lead · People and Culture Team at TYCIA Foundation.",
         image: "/assets/img/pranay-das.jpg",
+        imagePosition: "center 20%",
         category: "People and Culture Team",
         linkedin: "https://www.linkedin.com/in/pranay-d-595993214/"
       },
@@ -756,6 +763,7 @@ export const TYCIA_DATA = {
         role: "Field Associate",
         bio: "Field Associate · Jazba/Healthcare at TYCIA Foundation.",
         image: "/assets/img/azhar.jpg",
+        imagePosition: "center 8%",
         category: "Jazba/Healthcare",
         linkedin: "https://www.linkedin.com/in/azharudinspeaks/"
       },
@@ -780,6 +788,7 @@ export const TYCIA_DATA = {
         role: "Facilitator",
         bio: "Facilitator · Pathshala at TYCIA Foundation.",
         image: "/assets/img/sapna.jpg",
+        imagePosition: "center 8%",
         category: "Pathshala",
         linkedin: "https://www.linkedin.com/in/sapna-pandey-a74263218/"
       },
@@ -804,6 +813,7 @@ export const TYCIA_DATA = {
         role: "Project Associate",
         bio: "Project Associate · Project Second Chance - ALT at TYCIA Foundation.",
         image: "/assets/img/vani-nigam.jpg",
+        imagePosition: "center 38%",
         category: "Project Second Chance - ALT",
         linkedin: "https://www.linkedin.com/in/vani-nigam-9b3852168/"
       },
@@ -844,6 +854,7 @@ export const TYCIA_DATA = {
         role: "Project Associate",
         bio: "Project Associate · Project Second Chance at TYCIA Foundation.",
         image: "/assets/img/shivani-kumar.jpg",
+        imagePosition: "center 8%",
         category: "Project Second Chance",
         linkedin: "https://www.linkedin.com/in/shivani-kumari-b91bb837b/"
       },
@@ -860,6 +871,7 @@ export const TYCIA_DATA = {
         role: "Project Associate",
         bio: "Project Associate · Project Second Chance - Eco-Reform at TYCIA Foundation.",
         image: "/assets/img/karan-kumar.jpg",
+        imagePosition: "center 12%",
         category: "Project Second Chance - Eco-Reform",
         linkedin: "https://www.linkedin.com/in/karan-kumar-61746b2b6/"
       },
@@ -884,6 +896,7 @@ export const TYCIA_DATA = {
         role: "Team Lead",
         bio: "Team Lead at TYCIA Tech, leading both the AI and development teams. Drives intelligent workflows and product delivery across TYCIA's digital initiatives.",
         image: "/assets/img/gagandeep-singh.png",
+        imagePosition: "center 8%",
         category: "TYCIA Tech",
         linkedin: "https://www.linkedin.com/in/gagandeep1278/"
       },
@@ -892,6 +905,7 @@ export const TYCIA_DATA = {
         role: "AI Developer",
         bio: "Handles AI engineering and intelligent automation at TYCIA Tech, building data-driven solutions that support TYCIA Foundation's programs.",
         image: "/assets/img/ayush-dixit.jpg",
+        imagePosition: "center 8%",
         category: "TYCIA Tech",
         linkedin: "https://www.linkedin.com/in/ayush-dixit-0b789230b/"
       },
@@ -900,6 +914,7 @@ export const TYCIA_DATA = {
         role: "Full-Stack Developer",
         bio: "Full-stack developer at TYCIA Tech, architecting and maintaining both backend APIs and frontend web applications across TYCIA's platforms.",
         image: "/assets/img/krishna-sinha.jpg",
+        imagePosition: "center 8%",
         category: "TYCIA Tech",
         linkedin: "https://www.linkedin.com/in/krishna-sinha-86097330a/"
       }
