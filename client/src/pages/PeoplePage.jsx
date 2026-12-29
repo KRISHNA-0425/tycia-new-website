@@ -79,7 +79,14 @@ export default function PeoplePage() {
             {people.changemakers.map((p) => (
               <article key={p.name} className="person-card">
                 <div className="person-portrait" style={{ backgroundColor: "#f5f5f7" }}>
-                  <img src={p.image} alt={p.name} />
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "/assets/img/avatar-placeholder.svg";
+                    }}
+                  />
                 </div>
                 <div className="person-body">
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", flexWrap: "wrap" }}>
