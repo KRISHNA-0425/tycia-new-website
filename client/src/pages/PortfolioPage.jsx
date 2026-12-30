@@ -4,7 +4,6 @@ import { TYCIA_DATA } from "../data/tyciaData";
 import InitiativeCard from "../components/InitiativeCard";
 import OscillatoryShelf from "../components/OscillatoryShelf";
 import SdgSquareStrip from "../components/SdgSquareStrip";
-import TyciaCornerLogo from "../components/TyciaCornerLogo";
 
 export default function PortfolioPage() {
   const { themes, initiatives } = TYCIA_DATA;
@@ -123,7 +122,6 @@ export default function PortfolioPage() {
               <article key={t.num} className="init-card theme-carousel-card">
                 <div className="init-thumb">
                   <img src={t.heroImage} alt={t.title} loading="lazy" />
-                  <TyciaCornerLogo />
                 </div>
                 <div className="init-body">
                   <div className="theme-card-top-row">

@@ -27,29 +27,24 @@ function Avatar({ person }) {
     .join("")
     .slice(0, 2);
 
-  return (
-    <div className="team-avatar-wrap">
-      {person.image ? (
-        <div className="team-avatar">
-          <img
-            src={person.image}
-            alt={person.name}
-            loading="lazy"
-            style={{ objectPosition: person.imagePosition || "center 14%" }}
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = "/assets/img/avatar-placeholder.svg";
-            }}
-          />
-        </div>
-      ) : (
-        <div className="team-avatar team-avatar--initials">{initials}</div>
-      )}
-      <span className="tycia-corner-logo tycia-corner-logo--sm" aria-hidden="true">
-        <img src="/assets/logos/tycia-corner-logo.png" alt="" />
-      </span>
-    </div>
-  );
+  if (person.image) {
+    return (
+      <div className="team-avatar">
+        <img
+          src={person.image}
+          alt={person.name}
+          loading="lazy"
+          style={{ objectPosition: person.imagePosition || "center 14%" }}
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = "/assets/img/avatar-placeholder.svg";
+          }}
+        />
+      </div>
+    );
+  }
+
+  return <div className="team-avatar team-avatar--initials">{initials}</div>;
 }
 
 export default function PeoplePage() {
@@ -102,9 +97,6 @@ export default function PeoplePage() {
                       e.currentTarget.src = "/assets/img/avatar-placeholder.svg";
                     }}
                   />
-                  <span className="tycia-corner-logo" aria-hidden="true">
-                    <img src="/assets/logos/tycia-corner-logo.png" alt="" />
-                  </span>
                 </div>
                 <div className="person-body">
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", flexWrap: "wrap" }}>

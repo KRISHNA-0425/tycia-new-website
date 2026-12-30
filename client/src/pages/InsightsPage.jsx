@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { TYCIA_DATA } from "../data/tyciaData";
-import TyciaCornerLogo from "../components/TyciaCornerLogo";
 
 const IMG_MAP = {
   "decentralising-philanthropy": "/assets/img/fundable-cover.jpg",
@@ -94,7 +93,6 @@ export default function InsightsPage() {
                     alt={post.title}
                     loading="lazy"
                   />
-                  <TyciaCornerLogo />
                 </div>
                 <div className="init-body">
                   <div className="tag-row">

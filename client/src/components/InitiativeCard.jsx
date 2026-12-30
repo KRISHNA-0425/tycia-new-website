@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { INITIATIVE_SDGS } from "../data/sdgs";
 import { formatDomain } from "../utils/format";
 import SdgSquareStrip from "./SdgSquareStrip";
-import TyciaCornerLogo from "./TyciaCornerLogo";
 
 export default function InitiativeCard({ item }) {
   const isLegacy = item.relationship === "Legacy / concluded";
@@ -19,7 +18,6 @@ export default function InitiativeCard({ item }) {
     <article className="init-card">
       <div className={`init-thumb ${fitClass}`}>
         <img src={item.image} alt={item.imageAlt} loading="lazy" />
-        <TyciaCornerLogo />
       </div>
       <div className="init-body">
         <div className="init-theme-label">{item.themeLabel}</div>
