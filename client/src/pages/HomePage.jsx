@@ -80,12 +80,12 @@ const DIFF_DETAILS = {
 };
 
 const STORY_META = {
-  "decentralising-philanthropy": { img: "/assets/img/fundable-cover.jpg", bg: "#ffffff" },
-  "climate-extreme-poverty": { img: "/assets/img/social-farm-cover.png", bg: "#fbf2d5" },
-  "noor-ayesha-story": { img: "/assets/img/unnati-1.jpg", bg: "#eaf4ff" },
+  "decentralising-philanthropy": { img: "/assets/img/fundable-cover.webp", bg: "#ffffff" },
+  "climate-extreme-poverty": { img: "/assets/img/social-farm-cover.webp", bg: "#fbf2d5" },
+  "noor-ayesha-story": { img: "/assets/img/unnati-1.webp", bg: "#eaf4ff" },
   "disha-story": { img: "/assets/img/digital-mount-1.jpg", bg: "#fceef3" },
-  "social-farm-learning": { img: "/assets/img/korku-1.jpg", bg: "#e2f5ea" },
-  "tedx-talks": { img: "/assets/img/youth-1.jpg", bg: "#ffffff" },
+  "social-farm-learning": { img: "/assets/img/korku-1.webp", bg: "#e2f5ea" },
+  "tedx-talks": { img: "/assets/img/youth-1.webp", bg: "#ffffff" },
 };
 
 const ARROW_SVG = (
@@ -159,7 +159,14 @@ export default function HomePage() {
             <div className="store-help-stack">
               <div className="store-help-item">
                 <div className="store-help-avatar">
-                  <img src="/assets/img/saanchi-team.webp" alt="Saanchi Marwaha, Co-Founder & CEO" />
+                  <img
+                    src="/assets/img/saanchi-team.webp"
+                    alt="Saanchi Marwaha, Co-Founder & CEO"
+                    width="48"
+                    height="48"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
                 </div>
                 <div>
                   <strong>Have a spark or shared mission?</strong>
@@ -182,31 +189,31 @@ export default function HomePage() {
           <nav className="category-rail" aria-label="Explore by category">
             <Link className="cat-tile" to="/theme?theme=conflict">
               <div className="cat-thumb">
-                <img src="/assets/img/jazba-cover.jpg" alt="Regions of Conflict" />
+                <img src="/assets/img/jazba-cover.webp" alt="Regions of Conflict" width="120" height="78" decoding="async" />
               </div>
               <span className="cat-label">Conflict Regions</span>
             </Link>
             <Link className="cat-tile" to="/theme?theme=education">
               <div className="cat-thumb">
-                <img src="/assets/img/livelihood-1.jpg" alt="Education" />
+                <img src="/assets/img/livelihood-1.webp" alt="Education" />
               </div>
               <span className="cat-label">Education</span>
             </Link>
             <Link className="cat-tile" to="/theme?theme=youth">
               <div className="cat-thumb">
-                <img src="/assets/img/youth-1.jpg" alt="Youth Leadership" />
+                <img src="/assets/img/youth-1.webp" alt="Youth Leadership" />
               </div>
               <span className="cat-label">Youth Leadership</span>
             </Link>
             <Link className="cat-tile" to="/theme?theme=criminal-justice">
               <div className="cat-thumb">
-                <img src="/assets/img/second-chance-cover.jpg" alt="Criminal Justice" />
+                <img src="/assets/img/second-chance-cover.webp" alt="Criminal Justice" width="120" height="78" decoding="async" />
               </div>
               <span className="cat-label">Criminal Justice</span>
             </Link>
             <Link className="cat-tile" to="/how-we-incubate">
               <div className="cat-thumb">
-                <img src="/assets/img/pagdandi-1.jpg" alt="How We Incubate" />
+                <img src="/assets/img/pagdandi-1.webp" alt="How We Incubate" />
               </div>
               <span className="cat-label">Incubation</span>
             </Link>
@@ -218,13 +225,13 @@ export default function HomePage() {
             </Link>
             <Link className="cat-tile" to="/insights">
               <div className="cat-thumb">
-                <img src="/assets/img/unnati-1.jpg" alt="Insights and Stories" />
+                <img src="/assets/img/unnati-1.webp" alt="Insights and Stories" />
               </div>
               <span className="cat-label">Insights</span>
             </Link>
             <Link className="cat-tile" to="/support">
               <div className="cat-thumb">
-                <img src="/assets/img/fundable-cover.jpg" alt="Support TYCIA" />
+                <img src="/assets/img/fundable-cover.webp" alt="Support TYCIA" width="120" height="78" decoding="async" />
               </div>
               <span className="cat-label">Support TYCIA</span>
             </Link>
@@ -311,7 +318,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="apple-card-media">
-              <img src="/assets/img/korku-1.jpg" alt="Grassroots field collaboration" loading="lazy" />
+              <img src="/assets/img/korku-1.webp" alt="Grassroots field collaboration" loading="lazy" />
             </div>
             <span className="apple-card-circle" aria-hidden="true">
               {ARROW_SVG}
@@ -493,7 +500,7 @@ export default function HomePage() {
             </div>
             <div className="apple-card-media">
               <img
-                src="/assets/img/story-hero.jpg"
+                src="/assets/img/story-hero.webp"
                 alt="Pathshala founders and learners"
                 loading="lazy"
                 style={{ objectPosition: "center 35%" }}
@@ -505,7 +512,7 @@ export default function HomePage() {
           </Link>
 
           {insights.map((post) => {
-            const cfg = STORY_META[post.id] || { img: "/assets/img/story-hero.jpg", bg: "#ffffff" };
+            const cfg = STORY_META[post.id] || { img: "/assets/img/story-hero.webp", bg: "#ffffff" };
             return (
               <a
                 key={post.id}
@@ -553,13 +560,13 @@ export default function HomePage() {
             style={{ marginBottom: "44px" }}
             aria-label="Recognition and fellowship institutions"
           >
-            <img src="/assets/logos/obama.webp" alt="Obama Foundation Scholars" />
-            <img src="/assets/logos/ashoka.png" alt="Ashoka Fellow" />
-            <img src="/assets/logos/salzburg.png" alt="Salzburg Global Seminar" />
-            <img src="/assets/logos/swedish-institute.webp" alt="Swedish Institute" />
-            <img src="/assets/logos/aif.png" alt="American India Foundation" />
-            <img src="/assets/logos/amex.png" alt="American Express Leadership Academy" />
-            <img src="/assets/logos/ted.png" alt="TEDx" />
+            <img src="/assets/logos/obama.webp" alt="Obama Foundation Scholars" loading="lazy" decoding="async" />
+            <img src="/assets/logos/ashoka.png" alt="Ashoka Fellow" loading="lazy" decoding="async" />
+            <img src="/assets/logos/salzburg.png" alt="Salzburg Global Seminar" loading="lazy" decoding="async" />
+            <img src="/assets/logos/swedish-institute.webp" alt="Swedish Institute" loading="lazy" decoding="async" />
+            <img src="/assets/logos/aif.png" alt="American India Foundation" loading="lazy" decoding="async" />
+            <img src="/assets/logos/amex.png" alt="American Express Leadership Academy" loading="lazy" decoding="async" />
+            <img src="/assets/logos/ted.png" alt="TEDx" loading="lazy" decoding="async" />
           </div>
 
           <h2 className="shelf-heading" style={{ fontSize: "28px", marginBottom: "16px" }}>

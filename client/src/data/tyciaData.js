@@ -10,7 +10,7 @@ export const TYCIA_DATA = {
       challenge: "Border communities along North Kashmir's Line of Control face decades of instability, restricted markets, and generational trauma—with little capital reaching local youth and women.",
       approach: "TYCIA backs proximate youth and women with catalytic capital, 3-stage enterprise training (startup, scale-up, sustainability), mental health care, and market linkages.",
       evidence: "8,000+ border-village residents reached and 200+ locally owned enterprises launched across Jammu & Kashmir since 2021.",
-      heroImage: "/assets/img/jazba-cover.jpg",
+      heroImage: "/assets/img/jazba-cover.webp",
       leaderQuote: {
         quote: "When border-village youth hold capital, enterprise skills, and psychological support together, livelihood becomes agency.",
         author: "Project Jazba Field Collective",
@@ -25,7 +25,7 @@ export const TYCIA_DATA = {
       challenge: "Migrant children, tribal hamlets, mountain schools, and low-income urban students are often excluded by rigid curricula, language barriers, and STEM gender gaps.",
       approach: "TYCIA incubates bridge schools for out-of-school children, girls' STEM mentorship and scholarships, Korku mother-tongue resources, and rural smart classrooms.",
       evidence: "6,000+ students across 42 Pathshala sites (16+ years); 170+ girls in Delhi STEM streams; 7 smart classrooms in Uttarakhand.",
-      heroImage: "/assets/img/pathshala-cover.jpg",
+      heroImage: "/assets/img/pathshala-cover.webp",
       leaderQuote: {
         quote: "I joined Pathshala having never stepped inside a school. Today, as a finance graduate leading Finance & Administration at TYCIA, I help keep those doors open.",
         author: "Pathshala First-Cohort Alumnus",
@@ -40,7 +40,7 @@ export const TYCIA_DATA = {
       challenge: "Youth from marginalised and minority communities rarely access cross-cultural leadership spaces, field immersion, and peer solidarity.",
       approach: "Through cross-border leadership cohorts and rural Satpura immersions, TYCIA nurtures critical reflection and community-grounded action.",
       evidence: "Minority youth leaders from 9 countries convened via Leadership Collective, alongside Satpura Forest cohorts under Pagdandi Yatra.",
-      heroImage: "/assets/img/pagdandi-1.jpg",
+      heroImage: "/assets/img/pagdandi-1.webp",
       leaderQuote: {
         quote: "Leadership begins when young people closest to exclusion are trusted to examine systems directly and build collective responses.",
         author: "Youth Leadership Cohort",
@@ -55,7 +55,7 @@ export const TYCIA_DATA = {
       challenge: "Indian prisons face overcrowding, legal backlogs, post-release stigma, and scarce education or mental health pathways.",
       approach: "Co-created with justice practitioners and former prisoners, TYCIA incubates prison-reform fellowships, prison schools, gender curricula, legal aid, and helplines.",
       evidence: "11,500+ incarcerated and released individuals reached across North India since 2017; 3,200+ men and boys in Project Unlearn.",
-      heroImage: "/assets/img/second-chance-cover.jpg",
+      heroImage: "/assets/img/second-chance-cover.webp",
       leaderQuote: {
         quote: "When former prisoners lead the models, prisons become spaces of learning, accountability, and second chances.",
         author: "Second Chance Fellowship Collective",
@@ -91,7 +91,7 @@ export const TYCIA_DATA = {
         { metric: "3 Stages", label: "Startup, scale-up & sustainability support" }
       ],
       partnerships: "Institutional enterprise partners (incl. SIDBI Swavalamban) and village institutions.",
-      image: "/assets/img/jazba-cover.jpg",
+      image: "/assets/img/jazba-cover.webp",
       imageAlt: "Kashmiri entrepreneur standing beside Jazba Cafe in Bungus Valley, North Kashmir",
       externalUrl: "https://www.projectjazba.com/",
       externalLabel: "Visit Project Jazba microsite",
@@ -123,7 +123,7 @@ export const TYCIA_DATA = {
         { metric: "Multi-State", label: "Partnered with state prison departments" }
       ],
       partnerships: "Delhi Prisons Administration and state correctional departments.",
-      image: "/assets/img/second-chance-cover.jpg",
+      image: "/assets/img/second-chance-cover.webp",
       imageAlt: "Prison library inside Tihar Jail with book open to Ahimsa and inmates reading",
       externalUrl: "https://www.projectsecondchance.in/",
       externalLabel: "Visit Project Second Chance",
@@ -156,7 +156,7 @@ export const TYCIA_DATA = {
         { metric: "45 Hours", label: "Curriculum + gender-belief diagnostic tool" }
       ],
       partnerships: "Recognised by Swedish Institute Gender Leader Lab and ILSS.",
-      image: "/assets/img/unlearn-cover.jpg",
+      image: "/assets/img/unlearn-cover.webp",
       imageAlt: "Participant writing reflective response during a Project Unlearn workshop",
       externalUrl: "https://www.projectunlearn.in/",
       externalLabel: "Visit projectunlearn.in",
@@ -189,7 +189,7 @@ export const TYCIA_DATA = {
         { metric: "16+ Years", label: "Continuous operation since 2010" }
       ],
       partnerships: "American India Foundation (Clinton Fellowship) and Delhi community networks.",
-      image: "/assets/img/pathshala-cover.jpg",
+      image: "/assets/img/pathshala-cover.webp",
       imageAlt: "Mohit Raj and Saanchi Marwaha celebrating with Pathshala students in Delhi",
       externalUrl: "https://www.instagram.com/pathshala.tycia/",
       externalLabel: "Follow @pathshala.tycia on Instagram",
@@ -219,7 +219,7 @@ export const TYCIA_DATA = {
         { metric: "Grades 10–12", label: "Bridge from secondary science to college" }
       ],
       partnerships: "Delhi Government school networks.",
-      image: "/assets/img/unnati-1.jpg",
+      image: "/assets/img/unnati-1.webp",
       imageAlt: "Mentor guiding a female STEM student in a Delhi government school classroom",
       externalUrl: "https://tyciafoundation.org/unnati.html",
       externalLabel: "Visit Unnati (Wings for HER) page",
@@ -249,7 +249,7 @@ export const TYCIA_DATA = {
         { metric: "Madhya Pradesh", label: "Focused on Korku children & girls' retention" }
       ],
       partnerships: "Korku community leaders in Madhya Pradesh.",
-      image: "/assets/img/korku-1.jpg",
+      image: "/assets/img/korku-1.webp",
       imageAlt: "Children from the Korku community engaged in learning sessions",
       externalUrl: "https://tyciafoundation.org/education.html",
       externalLabel: "View legacy archive on tyciafoundation.org",
@@ -277,7 +277,7 @@ export const TYCIA_DATA = {
         { metric: "Portfolio", label: "Part of TYCIA's 5-initiative Education cluster" }
       ],
       partnerships: "Education partners (mapping in progress).",
-      image: "/assets/img/story-hero.jpg",
+      image: "/assets/img/story-hero.webp",
       imageAlt: "Students reading notebooks together in a community learning space",
       externalUrl: "https://tyciafoundation.org/education.html",
       externalLabel: "Explore Education portfolio",
@@ -337,7 +337,7 @@ export const TYCIA_DATA = {
         { metric: "Alumni Network", label: "Ongoing solidarity across regional alumni" }
       ],
       partnerships: "Regional youth and fellowship partners.",
-      image: "/assets/img/youth-1.jpg",
+      image: "/assets/img/youth-1.webp",
       imageAlt: "Youth leaders engaged in collaborative workshop dialogue",
       externalUrl: "https://tyciafoundation.org/youth-leadership.html",
       externalLabel: "View youth leadership archive",
@@ -365,7 +365,7 @@ export const TYCIA_DATA = {
         { metric: "Satpura Forest", label: "Immersive rural leadership cohorts in MP" }
       ],
       partnerships: "Local Satpura forest communities.",
-      image: "/assets/img/pagdandi-1.jpg",
+      image: "/assets/img/pagdandi-1.webp",
       imageAlt: "Youth participants walking together during Pagdandi Yatra in Satpura Forest",
       externalUrl: "https://tyciafoundation.org/youth-leadership.html",
       externalLabel: "View youth leadership archive",
@@ -481,7 +481,7 @@ export const TYCIA_DATA = {
         { metric: "Justice Cluster", label: "Part of TYCIA's 7-initiative Justice portfolio" }
       ],
       partnerships: "Project Second Chance ecosystem.",
-      image: "/assets/img/second-chance-cover.jpg",
+      image: "/assets/img/second-chance-cover.webp",
       imageAlt: "Criminal justice reform environment",
       externalUrl: "https://tyciafoundation.org/criminal-justice.html",
       externalLabel: "Explore Criminal Justice hub",
@@ -510,7 +510,7 @@ export const TYCIA_DATA = {
         { metric: "Justice Cluster", label: "Part of TYCIA's prison-reform innovation pipeline" }
       ],
       partnerships: "Project Second Chance ecosystem.",
-      image: "/assets/img/ecoreform.png",
+      image: "/assets/img/ecoreform.webp",
       imageAlt: "Eco-Reform infographic map of Indian prisons under climate pressure",
       imageFit: "contain",
       externalUrl: "https://www.ecorform.org/",
@@ -544,7 +544,7 @@ export const TYCIA_DATA = {
         { metric: "400+ Farmers", label: "Korku households engaged in Satpura, MP" }
       ],
       partnerships: "Korku farmer collectives and agricultural buyers.",
-      image: "/assets/img/social-farm-cover.png",
+      image: "/assets/img/social-farm-cover.webp",
       imageAlt: "Agricultural fieldwork in the Satpura forests, Madhya Pradesh",
       externalUrl: "https://tyciafoundation.org/livelihoods.html",
       externalLabel: "Visit Livelihoods archive",
@@ -575,7 +575,7 @@ export const TYCIA_DATA = {
         { metric: "2 Earthquakes", label: "Nepal (2015) & Turkey–Syria (2023) missions" }
       ],
       partnerships: "ATE Chandra Foundation / The Better India, hospitals, Sahayeta Nepal.",
-      image: "/assets/img/livelihood-1.jpg",
+      image: "/assets/img/livelihood-1.webp",
       imageAlt: "Community relief and livelihood recovery outreach",
       externalUrl: "https://tyciafoundation.org/disaster-releif.html",
       externalLabel: "View legacy crisis archive",
@@ -605,7 +605,7 @@ export const TYCIA_DATA = {
         { metric: "US 501(c)(3)", label: "Independent cross-border giving platform" }
       ],
       partnerships: "Indiaspora Abu Dhabi and global diaspora giving networks.",
-      image: "/assets/img/fundable-cover.jpg",
+      image: "/assets/img/fundable-cover.webp",
       imageAlt: "Girls smiling outside a village home in rural India (Ambada village story)",
       externalUrl: "https://www.fundableusa.org/",
       externalLabel: "Visit fundableusa.org",

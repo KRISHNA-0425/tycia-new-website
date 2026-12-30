@@ -3,12 +3,12 @@ import { Link, useLocation } from "react-router-dom";
 import { TYCIA_DATA } from "../data/tyciaData";
 
 const IMG_MAP = {
-  "decentralising-philanthropy": "/assets/img/fundable-cover.jpg",
-  "climate-extreme-poverty": "/assets/img/social-farm-cover.png",
-  "noor-ayesha-story": "/assets/img/unnati-1.jpg",
+  "decentralising-philanthropy": "/assets/img/fundable-cover.webp",
+  "climate-extreme-poverty": "/assets/img/social-farm-cover.webp",
+  "noor-ayesha-story": "/assets/img/unnati-1.webp",
   "disha-story": "/assets/img/digital-mount-1.jpg",
-  "social-farm-learning": "/assets/img/korku-1.jpg",
-  "tedx-talks": "/assets/img/youth-1.jpg",
+  "social-farm-learning": "/assets/img/korku-1.webp",
+  "tedx-talks": "/assets/img/youth-1.webp",
 };
 
 const FILTER_TYPES = [
@@ -89,7 +89,7 @@ export default function InsightsPage() {
               <article key={post.id} className="init-card" id={post.id}>
                 <div className="init-thumb">
                   <img
-                    src={IMG_MAP[post.id] || "/assets/img/story-hero.jpg"}
+                    src={IMG_MAP[post.id] || "/assets/img/story-hero.webp"}
                     alt={post.title}
                     loading="lazy"
                   />
