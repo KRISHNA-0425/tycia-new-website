@@ -5,11 +5,15 @@ export default function OscillatoryShelf({ children, modalOpen = false, defaultS
   const trackRef = useRef(null);
   const stateRef = useRef({
     paused: false,
+    isVisible: false,
     manualPauseUntil: 0,
     reverseHoldUntil: 0,
     direction: 1,
     virtualPos: 0,
     lastTime: 0,
+    maxScroll: 0,
+    speedPxPerMs: defaultStride / 3000,
+    isWriting: false,
   });
 
   useEffect(() => {
@@ -20,13 +24,24 @@ export default function OscillatoryShelf({ children, modalOpen = false, defaultS
     const reducedMotion =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const s = stateRef.current;
+
+    const measure = () => {
+      s.maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const firstChild = track.firstElementChild;
+      const cardStride = firstChild
+        ? firstChild.getBoundingClientRect().width + 20
+        : defaultStride;
+      s.speedPxPerMs = cardStride / 3000;
+    };
+
+    measure();
     s.virtualPos = track.scrollLeft;
 
-    const firstChild = track.firstElementChild;
-    const cardStride = firstChild
-      ? firstChild.getBoundingClientRect().width + 20
-      : defaultStride;
-    const speedPxPerMs = cardStride / 3000;
+    let ro = null;
+    if ("ResizeObserver" in window) {
+      ro = new ResizeObserver(measure);
+      ro.observe(track);
+    }
 
     function pauseTemporarily(ms) {
       track.classList.remove("is-auto-gliding");
@@ -44,6 +59,11 @@ export default function OscillatoryShelf({ children, modalOpen = false, defaultS
     };
     const onTouch = () => pauseTemporarily(4000);
     const onWheel = () => pauseTemporarily(3500);
+    const onScroll = () => {
+      if (!s.isWriting) {
+        s.virtualPos = track.scrollLeft;
+      }
+    };
 
     wrap.addEventListener("mouseenter", onEnter);
     wrap.addEventListener("mouseleave", onLeave);
@@ -51,54 +71,91 @@ export default function OscillatoryShelf({ children, modalOpen = false, defaultS
     wrap.addEventListener("focusin", onEnter);
     wrap.addEventListener("focusout", onLeave);
     track.addEventListener("wheel", onWheel, { passive: true });
+    track.addEventListener("scroll", onScroll, { passive: true });
 
     let rafId = 0;
-    if (!reducedMotion) {
-      const tick = (now) => {
-        if (!s.lastTime) s.lastTime = now;
-        const dt = Math.min(now - s.lastTime, 64);
-        s.lastTime = now;
+    let bootTimer = 0;
 
-        const maxScroll = track.scrollWidth - track.clientWidth;
-        if (
-          !s.paused &&
-          !document.hidden &&
-          !modalOpen &&
-          now >= s.manualPauseUntil &&
-          now >= s.reverseHoldUntil &&
-          maxScroll > 8
-        ) {
-          if (!track.classList.contains("is-auto-gliding")) {
-            track.classList.add("is-auto-gliding");
-            s.virtualPos = track.scrollLeft;
-          } else if (Math.abs(track.scrollLeft - Math.round(s.virtualPos)) > 4) {
-            s.virtualPos = track.scrollLeft;
-          }
-          s.virtualPos += s.direction * speedPxPerMs * dt;
-          if (s.virtualPos >= maxScroll) {
-            s.virtualPos = maxScroll;
-            s.direction = -1;
-            s.reverseHoldUntil = now + 700;
-          } else if (s.virtualPos <= 0) {
-            s.virtualPos = 0;
-            s.direction = 1;
-            s.reverseHoldUntil = now + 700;
-          }
-          track.scrollLeft = s.virtualPos;
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const tick = (now) => {
+      if (!s.isVisible) {
+        rafId = 0;
+        return;
+      }
+      if (!s.lastTime) s.lastTime = now;
+      const dt = Math.min(now - s.lastTime, 64);
+      s.lastTime = now;
+
+      if (
+        !s.paused &&
+        !document.hidden &&
+        !modalOpen &&
+        now >= s.manualPauseUntil &&
+        now >= s.reverseHoldUntil &&
+        s.maxScroll > 8
+      ) {
+        if (!track.classList.contains("is-auto-gliding")) {
+          track.classList.add("is-auto-gliding");
         }
-        rafId = requestAnimationFrame(tick);
-      };
+        s.virtualPos += s.direction * s.speedPxPerMs * dt;
+        if (s.virtualPos >= s.maxScroll) {
+          s.virtualPos = s.maxScroll;
+          s.direction = -1;
+          s.reverseHoldUntil = now + 700;
+        } else if (s.virtualPos <= 0) {
+          s.virtualPos = 0;
+          s.direction = 1;
+          s.reverseHoldUntil = now + 700;
+        }
+        s.isWriting = true;
+        track.scrollLeft = s.virtualPos;
+        s.isWriting = false;
+      }
       rafId = requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (!reducedMotion && !rafId && s.isVisible) {
+        s.lastTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    let io = null;
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          s.isVisible = entries.some((e) => e.isIntersecting);
+          if (s.isVisible) {
+            bootTimer = window.setTimeout(startLoop, 1500);
+          } else {
+            clearTimeout(bootTimer);
+            stopLoop();
+          }
+        },
+        { threshold: 0.1 }
+      );
+      io.observe(wrap);
     }
 
     return () => {
-      cancelAnimationFrame(rafId);
+      clearTimeout(bootTimer);
+      stopLoop();
+      if (io) io.disconnect();
+      if (ro) ro.disconnect();
       wrap.removeEventListener("mouseenter", onEnter);
       wrap.removeEventListener("mouseleave", onLeave);
       wrap.removeEventListener("touchstart", onTouch);
       wrap.removeEventListener("focusin", onEnter);
       wrap.removeEventListener("focusout", onLeave);
       track.removeEventListener("wheel", onWheel);
+      track.removeEventListener("scroll", onScroll);
     };
   }, [modalOpen, defaultStride]);
 
