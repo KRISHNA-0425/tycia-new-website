@@ -166,13 +166,41 @@ const STORY_META = {
 };
 
 const RECOGNITION_LOGOS = [
-  { src: "/assets/logos/obama.webp", alt: "Obama Foundation Scholars" },
-  { src: "/assets/logos/ashoka.png", alt: "Ashoka Fellow" },
-  { src: "/assets/logos/salzburg.png", alt: "Salzburg Global Seminar" },
-  { src: "/assets/logos/swedish-institute.webp", alt: "Swedish Institute" },
-  { src: "/assets/logos/aif.png", alt: "American India Foundation" },
-  { src: "/assets/logos/amex.png", alt: "American Express Leadership Academy" },
-  { src: "/assets/logos/ted.png", alt: "TEDx" },
+  {
+    src: "/assets/logos/obama.webp",
+    alt: "Obama Foundation Scholars",
+    href: "https://www.obama.org/programs/obama-foundation-scholars/",
+  },
+  {
+    src: "/assets/logos/ashoka.png",
+    alt: "Ashoka Fellow",
+    href: "https://www.ashoka.org/",
+  },
+  {
+    src: "/assets/logos/salzburg.png",
+    alt: "Salzburg Global Seminar",
+    href: "https://www.salzburgglobal.org/",
+  },
+  {
+    src: "/assets/logos/swedish-institute.webp",
+    alt: "Swedish Institute",
+    href: "https://si.se/en/",
+  },
+  {
+    src: "/assets/logos/aif.png",
+    alt: "American India Foundation",
+    href: "https://aif.org/",
+  },
+  {
+    src: "/assets/logos/amex.png",
+    alt: "American Express Leadership Academy",
+    href: "https://www.americanexpress.com/",
+  },
+  {
+    src: "/assets/logos/ted.png",
+    alt: "TEDx",
+    href: "https://www.ted.com/",
+  },
 ];
 
 const ARROW_SVG = (
@@ -830,9 +858,17 @@ export default function HomePage() {
 
           <div className="ngo-logo-grid" aria-label="Recognition and fellowship institutions">
             {RECOGNITION_LOGOS.map((logo) => (
-              <div key={logo.alt} className="ngo-logo-tile">
+              <a
+                key={logo.alt}
+                className="ngo-logo-tile"
+                href={logo.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit ${logo.alt}`}
+                title={logo.alt}
+              >
                 <img src={logo.src} alt={logo.alt} loading="lazy" decoding="async" />
-              </div>
+              </a>
             ))}
           </div>
 
