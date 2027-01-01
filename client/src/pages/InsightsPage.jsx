@@ -12,6 +12,37 @@ const IMG_MAP = {
   "tedx-talks": "/assets/img/youth-1.webp",
 };
 
+const RELATED_PORTFOLIO_MAP = {
+  "decentralising-philanthropy": {
+    to: "/initiative?id=fundable",
+    label: "Explore Fundable Inc. →",
+  },
+  "climate-extreme-poverty": {
+    to: "/initiative?id=social-farm",
+    label: "Explore Social Farm →",
+  },
+  "embracing-longevity-revolution": {
+    to: "/portfolio#directory",
+    label: "Explore Portfolio Directory →",
+  },
+  "noor-ayesha-story": {
+    to: "/initiative?id=wings-for-her",
+    label: "Explore Wings for HER →",
+  },
+  "disha-story": {
+    to: "/initiative?id=apv",
+    label: "Explore APV / Digital Mountains →",
+  },
+  "social-farm-learning": {
+    to: "/initiative?id=social-farm",
+    label: "Explore Social Farm →",
+  },
+  "tedx-talks": {
+    to: "/initiative?id=second-chance",
+    label: "Explore Project Second Chance →",
+  },
+};
+
 const FILTER_TYPES = [
   "all",
   "Essays & Publications",
@@ -240,8 +271,11 @@ export default function InsightsPage() {
               <span className="text-xs font-medium text-[#6e6e73]">
                 Topic: {activePost.tag}
               </span>
-              <Link className="btn btn-primary" to="/portfolio">
-                Explore related portfolio
+              <Link
+                className="btn btn-primary"
+                to={RELATED_PORTFOLIO_MAP[activePost.id]?.to || "/portfolio#directory"}
+              >
+                {RELATED_PORTFOLIO_MAP[activePost.id]?.label || "Explore related portfolio →"}
               </Link>
             </div>
           </div>
