@@ -3160,3 +3160,11 @@ dialog.article-modal::backdrop {
   .ngo-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ngo-pillar-grid { grid-template-columns: 1fr; }
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
