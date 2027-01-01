@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import LocomotiveScroll from "locomotive-scroll";
 import { TYCIA_DATA } from "../data/tyciaData";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -95,52 +94,11 @@ export default function PeoplePage() {
   }, []);
 
   useEffect(() => {
-    const prefersReduced =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    const prevScrollBehavior = document.documentElement.style.scrollBehavior;
-    document.documentElement.style.scrollBehavior = "auto";
-
-    const locomotiveScroll = new LocomotiveScroll({
-      lenisOptions: {
-        lerp: 0.1,
-        duration: 1.2,
-        smoothWheel: true,
-      },
-      scrollCallback: () => {
-        ScrollTrigger.update();
-      },
-    });
-
-    return () => {
-      locomotiveScroll.destroy();
-      document.documentElement.style.scrollBehavior = prevScrollBehavior;
-    };
-  }, []);
-
-  useEffect(() => {
     const root = pageRef.current;
     if (!root) return;
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Humaan-style reveal for hero breadcrumb, heading & lead
-      const heroTexts = root.querySelectorAll(".people-hero-reveal");
-      if (heroTexts.length) {
-        gsap.fromTo(
-          heroTexts,
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            stagger: 0.1,
-            ease: "power3.out",
-          }
-        );
-      }
-
       const sectionHeadings = gsap.utils.toArray(".people-section-reveal", root);
       sectionHeadings.forEach((el) => {
         gsap.fromTo(
