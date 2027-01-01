@@ -874,8 +874,8 @@ export const TYCIA_DATA = {
         name: "Sudhir",
         role: "Former DG, Delhi Prisons",
         bio: "A former Director General of Delhi Prisons, Sudhir played an instrumental role in opening the doors for TYCIA's work inside Tihar Jail and laying the groundwork for Project Second Chance.",
-        image: "/assets/img/sudhir-yadav.jpg",
-        imagePosition: "center 20%"
+        image: "/assets/img/sudhir-yadav.webp",
+        imagePosition: "40% 25%"
       },
       {
         name: "Richa",
