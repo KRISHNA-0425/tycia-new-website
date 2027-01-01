@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { TYCIA_DATA } from "../data/tyciaData";
 
 const IMG_MAP = {
   "decentralising-philanthropy": "/assets/img/fundable-cover.webp",
   "climate-extreme-poverty": "/assets/img/social-farm-cover.webp",
+  "embracing-longevity-revolution": "/assets/img/story-hero.webp",
   "noor-ayesha-story": "/assets/img/unnati-1.webp",
   "disha-story": "/assets/img/digital-mount-1.jpg",
   "social-farm-learning": "/assets/img/korku-1.webp",
@@ -20,11 +21,10 @@ const FILTER_TYPES = [
 ];
 
 export default function InsightsPage() {
-  const { insights } = TYCIA_DATA;
+  const { insights, insightsMedia = [], insightsPodcasts = [] } = TYCIA_DATA;
   const { hash } = useLocation();
   const [activeType, setActiveType] = useState("all");
   const [activePostId, setActivePostId] = useState(null);
-  const dialogRef = useRef(null);
 
   useEffect(() => {
     document.title = "Insights & Stories — TYCIA Foundation";
@@ -40,13 +40,12 @@ export default function InsightsPage() {
   }, [hash, insights]);
 
   useEffect(() => {
-    const dlg = dialogRef.current;
-    if (!dlg) return;
-    if (activePostId && typeof dlg.showModal === "function" && !dlg.open) {
-      dlg.showModal();
-    } else if (!activePostId && dlg.open) {
-      dlg.close();
-    }
+    if (!activePostId) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setActivePostId(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [activePostId]);
 
   const list = activeType === "all" ? insights : insights.filter((p) => p.type === activeType);
@@ -64,8 +63,8 @@ export default function InsightsPage() {
             <span className="muted">Dispatches from classrooms, prison yards, and border cafes.</span>
           </h1>
           <p className="lead">
-            Field voices, honest learnings from what broke and what scaled, and essays on backing
-            proximate leaders.
+            Field voices, honest learnings from what broke and what scaled, essays, media coverage,
+            and public conversations on backing proximate leaders.
           </p>
           <div className="btn-group" style={{ marginTop: "1.4rem" }}>
             {FILTER_TYPES.map((type) => (
@@ -124,53 +123,130 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      <dialog
-        ref={dialogRef}
-        className="article-modal"
-        aria-labelledby="modal-title"
-        onCancel={(e) => {
-          e.preventDefault();
-          setActivePostId(null);
-        }}
-        onClick={(e) => {
-          if (e.target === dialogRef.current) setActivePostId(null);
-        }}
-      >
-        {activePost && (
-          <>
-            <div className="modal-head">
-              <div>
-                <div
-                  style={{
-                    fontSize: "0.8rem",
-                    fontWeight: 600,
-                    color: "var(--accent-primary)",
-                    marginBottom: "0.25rem",
-                  }}
+      {/* 01. Articles & Media Coverage from Shared Doc */}
+      {insightsMedia.length > 0 && (
+        <section className="section section-soft">
+          <div className="container">
+            <div className="section-header-stack">
+              <h2>
+                <span className="accent">01. Articles &amp; media coverage.</span>{" "}
+                <span className="muted">Press features across criminal justice, Kashmir, and education.</span>
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+              {insightsMedia.map((item) => (
+                <article
+                  key={item.no}
+                  className="bg-white rounded-[16px] border border-black/8 p-5 flex items-start gap-4"
                 >
-                  {activePost.type} &middot; {activePost.author} &middot; {activePost.geography}
+                  <span className="tnum text-xs font-bold text-[#b64400] bg-[#f5f5f7] rounded-full w-8 h-8 flex items-center justify-center shrink-0">
+                    {String(item.no).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-[15px] font-bold text-[#1d1d1f] leading-snug mb-1.5">
+                      {item.title}
+                    </h3>
+                    <div className="text-xs text-[#6e6e73] flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="font-semibold text-[#810831]">{item.publication}</span>
+                      <span>&middot;</span>
+                      <span>{item.initiative}</span>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 02. Podcasts, Videos & Conversations from Shared Doc */}
+      {insightsPodcasts.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <div className="section-header-stack">
+              <h2>
+                <span className="accent">02. Podcasts, videos &amp; conversations.</span>{" "}
+                <span className="muted">Talks, panels, and documentary dialogues.</span>
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+              {insightsPodcasts.map((item) => (
+                <article
+                  key={item.no}
+                  className="bg-[#f5f5f7] rounded-[16px] border border-black/8 p-5 flex items-start gap-4"
+                >
+                  <span className="tnum text-xs font-bold text-white bg-[#810831] rounded-full w-8 h-8 flex items-center justify-center shrink-0">
+                    {String(item.no).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-[15px] font-bold text-[#1d1d1f] leading-snug mb-1.5">
+                      {item.title}
+                    </h3>
+                    <div className="text-xs text-[#6e6e73] flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="font-semibold text-[#1d1d1f]">{item.leader}</span>
+                      <span>&middot;</span>
+                      <span>{item.platform}</span>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {activePost && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="story-dialog-title"
+          onClick={() => setActivePostId(null)}
+        >
+          <div
+            className="bg-white rounded-[24px] max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-black/8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 p-6 pb-4 border-b border-black/8">
+              <div>
+                <div className="text-xs font-semibold text-[#810831] mb-1">
+                  {activePost.type} &middot; {activePost.author} &middot; {activePost.date}
                 </div>
-                <h2 id="modal-title" style={{ fontSize: "1.5rem" }}>
+                <h3 id="story-dialog-title" className="text-xl font-bold text-[#1d1d1f] m-0">
                   {activePost.title}
-                </h2>
+                </h3>
               </div>
               <button
-                className="modal-close"
                 type="button"
                 aria-label="Close article"
                 onClick={() => setActivePostId(null)}
+                className="w-9 h-9 rounded-full bg-[#f5f5f7] hover:bg-black/10 flex items-center justify-center text-lg text-[#1d1d1f] shrink-0 cursor-pointer"
               >
                 &times;
               </button>
             </div>
-            <div className="modal-body">
-              {activePost.body.map((para, idx) => (
-                <p key={idx}>{para}</p>
+
+            <div className="p-6 overflow-y-auto space-y-4 text-[15px] text-[#424245] leading-relaxed">
+              {activePost.body.map((para, i) => (
+                <p key={i} className="m-0">
+                  {para}
+                </p>
               ))}
             </div>
-          </>
-        )}
-      </dialog>
+
+            <div className="px-6 py-4 bg-[#f5f5f7] border-t border-black/8 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs font-medium text-[#6e6e73]">
+                Topic: {activePost.tag}
+              </span>
+              <Link className="btn btn-primary" to="/portfolio">
+                Explore related portfolio
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
