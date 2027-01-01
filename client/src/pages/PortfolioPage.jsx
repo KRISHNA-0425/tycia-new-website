@@ -96,9 +96,10 @@ export default function PortfolioPage() {
       </section>
 
       {/* How We Incubate: 7-Stage Pathway */}
-      <section className="section">
+      <section className="section" id="incubation">
         <div className="container">
           <div className="section-header-stack">
+            <span className="ngo-eyebrow ngo-mono-label">Before &middot; During &middot; After</span>
             <h2>
               <span className="accent">How we incubate — seven stages.</span>{" "}
               <span className="muted">From deep field discovery to durable transition &amp; scale.</span>
@@ -106,6 +107,30 @@ export default function PortfolioPage() {
             <p className="lead" style={{ marginTop: "0.4rem" }}>
               Every initiative moves at the pace its terrain demands.
             </p>
+          </div>
+
+          <div className="ngo-phase-grid">
+            <article className="ngo-phase-card">
+              <span className="ngo-mono-label" style={{ color: "var(--apple-muted)" }}>
+                Before &middot; Stages 01–02
+              </span>
+              <h3>Discovery &amp; Grounding</h3>
+              <p>Deep field listening, trusting proximate leaders, and framing real structural problems.</p>
+            </article>
+            <article className="ngo-phase-card">
+              <span className="ngo-mono-label" style={{ color: "var(--apple-muted)" }}>
+                During &middot; Stages 03–05
+              </span>
+              <h3>Capital &amp; Scaffolding</h3>
+              <p>Patient seed funding, legal hosting, financial stewardship, and operational co-creation.</p>
+            </article>
+            <article className="ngo-phase-card">
+              <span className="ngo-mono-label" style={{ color: "var(--apple-muted)" }}>
+                After &middot; Stages 06–07
+              </span>
+              <h3>Transition &amp; Scale</h3>
+              <p>Graduating independent community institutions or embedding models in public systems.</p>
+            </article>
           </div>
 
           <div className="cards-grid-2">
@@ -261,7 +286,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* Filterable Full Portfolio Directory */}
-      <section className="section section-soft" aria-labelledby="directory-heading">
+      <section className="section section-soft" id="directory" aria-labelledby="directory-heading">
         <div className="container">
           <div className="section-header">
             <div>
@@ -333,11 +358,6 @@ export default function PortfolioPage() {
                 Reset
               </button>
             </div>
-          </div>
-
-          <div className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">
-            Showing <span className="text-[#1d1d1f]">{filtered.length}</span> of{" "}
-            {initiatives.length} initiatives
           </div>
 
           <div className="cards-grid">
