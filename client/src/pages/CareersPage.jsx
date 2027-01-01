@@ -309,15 +309,16 @@ export default function CareersPage() {
 
   return (
     <div className="bg-white text-[#1d1d1f] min-h-screen">
-      {/* Hero Banner matched to TYCIA theme */}
-      <section className="bg-[#f5f5f7] border-b border-black/8">
+      {/* Hero Banner matched to TYCIA editorial theme */}
+      <section className="relative bg-[#fbf8f1] border-b border-black/8 overflow-hidden">
         <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-14 md:py-20 flex flex-col md:flex-row items-center gap-10">
           <div className="w-full md:w-[58%]">
-            <div className="breadcrumb mb-4">
+            <div className="breadcrumb mb-3">
               <Link to="/">Home</Link> / <span>Careers</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
-              <span className="text-[#810831]">Open Roles.</span>{" "}
+            <span className="ngo-eyebrow ngo-mono-label">Join The Mission &middot; Open Roles</span>
+            <h1 className="font-editorial text-4xl md:text-5xl font-medium tracking-tight mb-4">
+              <span className="text-[#810831] italic">Open Roles.</span>{" "}
               <span className="text-[#6e6e73]">Build with TYCIA.</span>
             </h1>
             <p className="text-base md:text-lg text-[#424245] leading-relaxed max-w-xl mb-8">
@@ -367,6 +368,9 @@ export default function CareersPage() {
             <TyciaCircleEmblem />
           </div>
         </div>
+        <svg className="ngo-hero-curve" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 C360,36 1080,36 1440,0 L1440,36 L0,36 Z" fill="#ffffff" />
+        </svg>
       </section>
 
       {/* Main Content Split */}
