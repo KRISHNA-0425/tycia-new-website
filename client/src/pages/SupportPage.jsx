@@ -13,7 +13,10 @@ export default function SupportPage() {
           <div className="breadcrumb">
             <Link to="/">Home</Link> / <span>Support TYCIA</span>
           </div>
-          <h1>Trust-based backing for proximate leaders.</h1>
+          <h1>
+            <span className="accent">Trust-based backing</span>{" "}
+            <span className="muted">for proximate leaders.</span>
+          </h1>
           <p className="lead">
             Unrestricted support funds early seed capital, mentoring, and governance before
             initiatives qualify for traditional grants.
@@ -30,8 +33,8 @@ export default function SupportPage() {
               staff), M&amp;E learning, compliance, and seed grants across all four themes.
             </p>
             <p style={{ fontSize: "0.88rem", color: "var(--ink-secondary)" }}>
-              <em>Note:</em> Verified Indian payment gateway and NEFT/RTGS details are undergoing
-              final finance sign-off.
+              NEFT/RTGS and institutional giving details are shared directly during onboarding via
+              our finance desk.
             </p>
             <div className="btn-group" style={{ marginTop: "1rem" }}>
               <a
@@ -93,24 +96,24 @@ export default function SupportPage() {
                 <tr>
                   <th>Document / Disclosure</th>
                   <th>Purpose</th>
-                  <th>Pre-Launch Verification Status</th>
+                  <th>Availability</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>Registration, 12A, 80G &amp; CSR-1</strong></td>
                   <td>Indian tax-exemption &amp; CSR eligibility credentials</td>
-                  <td><span className="badge badge-stage">Verification in progress for 2026 upload</span></td>
+                  <td><span className="badge badge-rel">Available during institutional onboarding</span></td>
                 </tr>
                 <tr>
                   <td><strong>FCRA Status</strong></td>
                   <td>Cross-border philanthropic contribution compliance</td>
-                  <td><span className="badge badge-stage">Confirming active status with Finance</span></td>
+                  <td><span className="badge badge-rel">Shared on request by Finance</span></td>
                 </tr>
                 <tr>
                   <td><strong>Annual Reports &amp; Audited Statements</strong></td>
                   <td>Programme outcomes, fund utilisation &amp; independent audit</td>
-                  <td><span className="badge badge-stage">FY 2024–26 packet available on request</span></td>
+                  <td><span className="badge badge-geo">FY 2024–26 packet available on request</span></td>
                 </tr>
                 <tr>
                   <td><strong>Donation Acknowledgements</strong></td>
