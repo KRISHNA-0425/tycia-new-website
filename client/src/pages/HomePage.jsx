@@ -141,52 +141,72 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Pure White Announcement Ribbon */}
-      <div className="apple-ribbon">
-        15+ years backing frontline leaders — from Tihar prisons to Kashmir&rsquo;s border villages.{" "}
-        <Link to="/portfolio">Explore all 18 initiatives &rsaquo;</Link>
+      {/* FFWD-style Top Context Announcement Bar */}
+      <div className="ngo-announcement-bar">
+        15+ years backing frontline leaders — from Tihar prisons to Kashmir&rsquo;s border villages.
+        <Link to="/portfolio">Explore all 18 initiatives &rarr;</Link>
       </div>
 
-      {/* Hero Header + Help Stack + Category Strip */}
-      <section className="apple-store-hero">
+      {/* Editorial NGO Accelerator Hero (Atma + Villgro + FFWD Inspired) */}
+      <section className="ngo-hero">
         <div className="container">
-          <div className="store-hero-grid">
-            <h1 className="store-hero-title">
-              <span className="accent">TYCIA Foundation.</span>{" "}
-              <span className="muted">Turning lived experience into lasting institutions.</span>
-            </h1>
-
-            <div className="store-help-stack">
-              <div className="store-help-item">
-                <div className="store-help-avatar">
-                  <img
-                    src="/assets/img/saanchi-team.webp"
-                    alt="Saanchi Marwaha, Co-Founder & CEO"
-                    width="48"
-                    height="48"
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                </div>
-                <div>
-                  <strong>Have a spark or shared mission?</strong>
-                  <Link to="/partner">Partner with TYCIA &#8599;</Link>
-                </div>
+          <div className="ngo-hero-grid">
+            <div>
+              <span className="ngo-eyebrow">
+                Social Enterprise &amp; Leadership Incubator &middot; Est. 2010
+              </span>
+              <h1 className="ngo-hero-title">
+                Turning <em>lived experience</em> into lasting institutions.
+              </h1>
+              <p className="ngo-hero-lead">
+                TYCIA Foundation backs proximate leaders across conflict regions, education, youth
+                leadership, and criminal justice with patient capital, incubation, and systems
+                support.
+              </p>
+              <div className="ngo-hero-actions">
+                <Link className="ngo-btn-primary" to="/portfolio">
+                  Explore 18 Initiatives &rarr;
+                </Link>
+                <Link className="ngo-btn-secondary" to="/partner">
+                  Partner With TYCIA &#8599;
+                </Link>
               </div>
-              <div className="store-help-item">
-                <div className="store-help-avatar" style={{ background: "#ffffff", padding: "5px" }}>
-                  <img src="/assets/logos/TYCIA logo-Black.png" alt="TYCIA emblem" style={{ objectFit: "contain" }} />
+            </div>
+
+            <div className="ngo-hero-visual">
+              <div className="ngo-hero-photo">
+                <img
+                  src="/assets/img/jazba-cover.webp"
+                  alt="Proximate leaders and community entrepreneurs backed by TYCIA"
+                  width="640"
+                  height="480"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </div>
+
+              {/* Atma-style Floating Proof Card */}
+              <div className="ngo-hero-float-card" aria-label="Key impact highlights">
+                <div className="ngo-hero-float-stat">
+                  <strong>15+ Yrs</strong>
+                  <span>Field Immersion</span>
                 </div>
-                <div>
-                  <strong>Inside our 7-stage model</strong>
-                  <Link to="/how-we-incubate">See how we incubate &#8599;</Link>
+                <div className="ngo-hero-float-divider" />
+                <div className="ngo-hero-float-stat">
+                  <strong>18</strong>
+                  <span>Initiatives</span>
+                </div>
+                <div className="ngo-hero-float-divider" />
+                <div className="ngo-hero-float-stat">
+                  <strong>11,000+</strong>
+                  <span>Youth Reached</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Borderless Apple Product-Rail Style Category Strip */}
-          <nav className="category-rail" aria-label="Explore by category">
+          {/* Focus Area Quick Rail */}
+          <nav className="category-rail" aria-label="Explore by category" style={{ marginTop: "48px" }}>
             <Link className="cat-tile" to="/theme?theme=conflict">
               <div className="cat-thumb">
                 <img src="/assets/img/jazba-cover.webp" alt="Regions of Conflict" width="120" height="78" decoding="async" />
@@ -211,7 +231,7 @@ export default function HomePage() {
               </div>
               <span className="cat-label">Criminal Justice</span>
             </Link>
-            <Link className="cat-tile" to="/how-we-incubate">
+            <Link className="cat-tile" to="/portfolio">
               <div className="cat-thumb">
                 <img src="/assets/img/pagdandi-1.webp" alt="How We Incubate" />
               </div>
@@ -237,6 +257,19 @@ export default function HomePage() {
             </Link>
           </nav>
         </div>
+
+        {/* Villgro-inspired organic curved bottom edge */}
+        <svg
+          className="ngo-hero-curve"
+          viewBox="0 0 1440 36"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,0 C360,36 1080,36 1440,0 L1440,36 L0,36 Z"
+            fill="#ffffff"
+          />
+        </svg>
       </section>
 
       {/* IMPACT PROOF BAND (Atma + Villgro + FFWD Pattern) */}
