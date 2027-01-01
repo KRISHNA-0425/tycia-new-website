@@ -37,7 +37,7 @@ export default function Footer() {
                 Partner With TYCIA &rsaquo;
               </Link>
               <Link className="footer-btn-glass" to="/support">
-                Support &amp; Disclosures &nearr;
+                Support &amp; Disclosures &#8599;
               </Link>
             </div>
           </div>
@@ -141,10 +141,11 @@ export default function Footer() {
               <h3>Institution</h3>
               <ul>
                 <li><Link to="/about">About &amp; Theory of Change</Link></li>
-                <li><Link to="/how-we-incubate">How We Incubate</Link></li>
+                <li><Link to="/portfolio#incubation">How We Incubate</Link></li>
                 <li><Link to="/people">People &amp; Changemakers</Link></li>
                 <li><Link to="/insights">Insights &amp; Stories</Link></li>
                 <li><Link to="/partner">Partner With Us</Link></li>
+                <li><Link to="/careers">Careers &amp; Open Roles</Link></li>
                 <li><Link to="/support">Support &amp; Compliance</Link></li>
               </ul>
             </div>
@@ -170,11 +171,11 @@ export default function Footer() {
             <div className="footer-legal-links">
               <Link to="/about">Theory of Change</Link>
               <span className="sep">|</span>
-              <Link to="/how-we-incubate">9-Point Incubator Menu</Link>
+              <Link to="/portfolio#incubation">9-Point Incubator Menu</Link>
               <span className="sep">|</span>
               <Link to="/portfolio">18 Initiatives</Link>
               <span className="sep">|</span>
-              <Link to="/support">Governance &amp; Disclosures</Link>
+              <Link to="/support">12A &middot; 80G &middot; FCRA &middot; CSR-1</Link>
             </div>
             <div className="footer-locale-pill">New Delhi, India</div>
           </div>
