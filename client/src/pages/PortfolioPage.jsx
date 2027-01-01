@@ -335,6 +335,11 @@ export default function PortfolioPage() {
             </div>
           </div>
 
+          <div className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">
+            Showing <span className="text-[#1d1d1f]">{filtered.length}</span> of{" "}
+            {initiatives.length} initiatives
+          </div>
+
           <div className="cards-grid">
             {filtered.length === 0 ? (
               <div className="prop-box col-span-full p-8 text-center">
