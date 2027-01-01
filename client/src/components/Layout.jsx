@@ -12,6 +12,7 @@ export default function Layout() {
   const { pathname, search, hash } = useLocation();
   const locoRef = useRef(null);
   const progressRef = useRef(null);
+  const prevPathRef = useRef(null);
 
   // Initialize Locomotive Scroll once globally for smooth momentum scrolling across all pages
   useEffect(() => {
@@ -65,6 +66,16 @@ export default function Layout() {
 
   // Route change: scroll to top (or hash target) + trigger site-wide reveal animations
   useEffect(() => {
+    const isSamePortfolioPath =
+      prevPathRef.current === pathname && pathname.startsWith("/portfolio");
+    prevPathRef.current = pathname;
+
+    // Skip scroll-to-top and reveal replay when only filter query params change on /portfolio
+    if (isSamePortfolioPath && !hash) {
+      const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 100);
+      return () => clearTimeout(refreshId);
+    }
+
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
