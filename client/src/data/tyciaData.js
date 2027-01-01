@@ -874,7 +874,8 @@ export const TYCIA_DATA = {
         name: "Sudhir",
         role: "Former DG, Delhi Prisons",
         bio: "A former Director General of Delhi Prisons, Sudhir played an instrumental role in opening the doors for TYCIA's work inside Tihar Jail and laying the groundwork for Project Second Chance.",
-        image: "/assets/img/sudhir-yadav.jpg"
+        image: "/assets/img/sudhir-yadav.jpg",
+        imagePosition: "center 20%"
       },
       {
         name: "Richa",
@@ -887,7 +888,8 @@ export const TYCIA_DATA = {
         name: "Sridar",
         role: "Former Chairman & CEO, KPMG India",
         bio: "A veteran business leader, investor and former Chairman and CEO of KPMG India, Sridar brings decades of experience in institution-building, corporate governance and strategic leadership, and is associated with 360Plus Foundation.",
-        image: "/assets/img/avatar-placeholder.svg"
+        image: "/assets/img/sridar-iyengar.webp",
+        imagePosition: "center 20%"
       }
     ]
   },
