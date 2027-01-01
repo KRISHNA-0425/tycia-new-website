@@ -7,7 +7,6 @@ const AboutPage = lazy(() => import("./pages/AboutPage"));
 const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
 const ThemePage = lazy(() => import("./pages/ThemePage"));
 const InitiativePage = lazy(() => import("./pages/InitiativePage"));
-const HowWeIncubatePage = lazy(() => import("./pages/HowWeIncubatePage"));
 const PeoplePage = lazy(() => import("./pages/PeoplePage"));
 const InsightsPage = lazy(() => import("./pages/InsightsPage"));
 const PartnerPage = lazy(() => import("./pages/PartnerPage"));
@@ -40,8 +39,8 @@ export default function App() {
             <Route path="/theme.html" element={<ThemePage />} />
             <Route path="/initiative" element={<InitiativePage />} />
             <Route path="/initiative.html" element={<InitiativePage />} />
-            <Route path="/how-we-incubate" element={<HowWeIncubatePage />} />
-            <Route path="/how-we-incubate.html" element={<HowWeIncubatePage />} />
+            <Route path="/how-we-incubate" element={<Navigate to="/portfolio" replace />} />
+            <Route path="/how-we-incubate.html" element={<Navigate to="/portfolio" replace />} />
             <Route path="/people" element={<PeoplePage />} />
             <Route path="/people.html" element={<PeoplePage />} />
             <Route path="/insights" element={<InsightsPage />} />

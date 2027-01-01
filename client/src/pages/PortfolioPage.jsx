@@ -6,14 +6,14 @@ import OscillatoryShelf from "../components/OscillatoryShelf";
 import SdgSquareStrip from "../components/SdgSquareStrip";
 
 export default function PortfolioPage() {
-  const { themes, initiatives } = TYCIA_DATA;
+  const { themes, initiatives, incubationStages, supportMenu } = TYCIA_DATA;
   const [fTheme, setFTheme] = useState("all");
   const [fStage, setFStage] = useState("all");
   const [fGeo, setFGeo] = useState("all");
   const [fRel, setFRel] = useState("all");
 
   useEffect(() => {
-    document.title = "Our Portfolio — TYCIA Foundation";
+    document.title = "Portfolio & Incubation — TYCIA Foundation";
   }, []);
 
   const conflictTheme = themes.find((t) => t.id === "conflict");
@@ -82,16 +82,117 @@ export default function PortfolioPage() {
       <section className="page-hero">
         <div className="container">
           <div className="breadcrumb">
-            <Link to="/">Home</Link> / <span>Our Portfolio</span>
+            <Link to="/">Home</Link> / <span>Portfolio &amp; Incubation</span>
           </div>
           <h1>
-            <span className="accent">Our portfolio.</span>{" "}
-            <span className="muted">Ideas born on the frontlines, built to stand on their own.</span>
+            <span className="accent">How we incubate &amp; our portfolio.</span>{" "}
+            <span className="muted">From a restless local spark to an independent movement.</span>
           </h1>
           <p className="lead">
-            18 initiatives incubated across prisons, Kashmir&rsquo;s borderlands, tribal schools,
-            and STEM classrooms. Explore by theme or filter by stage and geography.
+            Patient trust, seed capital, and everyday operational scaffolding across 18 initiatives
+            incubated in prisons, Kashmir&rsquo;s borderlands, tribal schools, and STEM classrooms.
           </p>
+        </div>
+      </section>
+
+      {/* How We Incubate: 7-Stage Pathway */}
+      <section className="section">
+        <div className="container">
+          <div className="section-header-stack">
+            <h2>
+              <span className="accent">How we incubate — seven stages.</span>{" "}
+              <span className="muted">From deep field discovery to durable transition &amp; scale.</span>
+            </h2>
+            <p className="lead" style={{ marginTop: "0.4rem" }}>
+              Every initiative moves at the pace its terrain demands.
+            </p>
+          </div>
+
+          <div className="cards-grid-2">
+            {incubationStages.map((s) => (
+              <article key={s.num} className="prop-box" style={{ padding: "1.45rem" }}>
+                <div
+                  className="stage-card-head"
+                  style={{
+                    display: "flex",
+                    alignItems: "baseline",
+                    gap: "0.65rem",
+                    marginBottom: "0.45rem",
+                  }}
+                >
+                  <span
+                    className="tnum"
+                    style={{ fontWeight: 700, color: "var(--accent-warm)", fontSize: "0.95rem" }}
+                  >
+                    {s.num}
+                  </span>
+                  <h3 style={{ fontSize: "1.3rem" }}>{s.title}</h3>
+                </div>
+                <p
+                  style={{
+                    fontWeight: 600,
+                    fontSize: "0.9rem",
+                    color: "var(--accent-primary)",
+                    marginBottom: "0.6rem",
+                  }}
+                >
+                  {s.subtitle}
+                </p>
+                <p style={{ fontSize: "0.92rem", color: "var(--ink-secondary)", marginBottom: "0.85rem" }}>
+                  {s.what}
+                </p>
+                <div
+                  style={{
+                    background: "#ffffff",
+                    border: "1px solid var(--border-light)",
+                    borderRadius: "var(--radius-sm)",
+                    padding: "0.75rem 0.9rem",
+                    fontSize: "0.84rem",
+                    color: "var(--ink-primary)",
+                  }}
+                >
+                  <strong>Field precedent:</strong> {s.examples}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9-Point Support Menu */}
+      <section className="section section-soft">
+        <div className="container">
+          <div className="section-header-stack">
+            <h2>
+              <span className="accent">Nine-point support menu.</span>{" "}
+              <span className="muted">What TYCIA puts behind a founder&rsquo;s lived mastery.</span>
+            </h2>
+            <p className="lead" style={{ marginTop: "0.4rem" }}>
+              Practical legal, financial, and strategic capabilities unlocked when leaders take charge.
+            </p>
+          </div>
+
+          <div className="cards-grid">
+            {supportMenu.map((m, idx) => (
+              <div key={m.name} className="prop-box" style={{ padding: "1.35rem" }}>
+                <div
+                  className="tnum"
+                  style={{
+                    fontSize: "0.78rem",
+                    fontWeight: 700,
+                    color: "var(--accent-warm)",
+                    marginBottom: "0.3rem",
+                  }}
+                >
+                  0{idx + 1}
+                </div>
+                <h3 style={{ marginBottom: "0.45rem" }}>{m.name}</h3>
+                <p style={{ fontSize: "0.9rem", color: "var(--ink-secondary)", margin: 0 }}>
+                  {m.desc}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
