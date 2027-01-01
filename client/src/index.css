@@ -3077,17 +3077,16 @@ dialog.article-modal::backdrop {
 }
 
 .ngo-logo-tile img {
-  max-height: 44px;
+  max-height: 46px;
   width: auto;
   object-fit: contain;
-  filter: grayscale(100%);
-  opacity: 0.78;
-  transition: filter 0.2s ease, opacity 0.2s ease;
+  filter: none;
+  opacity: 1;
+  transition: transform 0.2s ease;
 }
 
 .ngo-logo-tile:hover img {
-  filter: grayscale(0%);
-  opacity: 1;
+  transform: scale(1.04);
 }
 
 /* Dual Audience Routing CTA Cards (FFWD + Villgro Pattern) */
