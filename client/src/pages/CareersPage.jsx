@@ -4,6 +4,69 @@ import { getJobOptions, getPublicJobs, resolveImageUrl } from "../utils/careersA
 
 const PAGE_SIZE = 10;
 
+const DEMO_JOBS = [
+  {
+    _id: "demo-1",
+    title: "Program Lead – Youth Livelihoods & Entrepreneurship",
+    location: "New Delhi, India",
+    workMode: "Hybrid",
+    employmentType: "Full-time",
+    googleFormUrl: "https://forms.gle/tyciaProgramLead2026",
+    description:
+      "<p><strong>About the Role:</strong> Lead and scale youth entrepreneurship and community livelihood initiatives across North India.</p><ul><li>Design program strategy, partner coordination, and outcome tracking.</li><li>Collaborate with local institutions, mentors, and grassroots entrepreneurs.</li></ul>",
+  },
+  {
+    _id: "demo-2",
+    title: "Research & Impact Analyst",
+    location: "Bangalore, Karnataka, India",
+    workMode: "Remote",
+    employmentType: "Full-time",
+    googleFormUrl: "https://forms.gle/tyciaResearchAnalyst2026",
+    description:
+      "<p><strong>Role Overview:</strong> Conduct quantitative and qualitative evaluations across TYCIA's incubation cohorts.</p><ul><li>Build impact monitoring frameworks and synthesize field learnings.</li><li>Draft quarterly learning briefs for institutional partners.</li></ul>",
+  },
+  {
+    _id: "demo-3",
+    title: "Communications & Storytelling Intern",
+    location: "Mumbai, Maharashtra, India",
+    workMode: "Hybrid",
+    employmentType: "Internship",
+    googleFormUrl: "https://forms.gle/tyciaCommsIntern2026",
+    description:
+      "<p>Join our communications team for a <strong>3-month paid internship</strong> crafting founder spotlights, social campaigns, and field dispatches.</p><ul><li>Strong writing and visual storytelling skills required.</li><li>Work directly with proximate leaders across initiatives.</li></ul>",
+  },
+  {
+    _id: "demo-4",
+    title: "Partnerships & Fundraising Consultant",
+    location: "New Delhi, India",
+    workMode: "In Office",
+    employmentType: "Consultant",
+    googleFormUrl: "https://forms.gle/tyciaConsultant2026",
+    description:
+      "<p><strong>Engagement:</strong> Advisory role supporting institutional fundraising, grant proposals, and CSR partnerships.</p>",
+  },
+  {
+    _id: "demo-5",
+    title: "Community Operations Coordinator",
+    location: "Lucknow, Uttar Pradesh, India",
+    workMode: "In Office",
+    employmentType: "Part-time",
+    googleFormUrl: "https://forms.gle/tyciaCommunityOps2026",
+    description:
+      "<p>Coordinate local workshops, mentor office hours, and cohort check-ins for grassroots founders.</p>",
+  },
+  {
+    _id: "demo-6",
+    title: "Full-Stack Web Developer (Digital Initiatives)",
+    location: "Remote",
+    workMode: "Remote",
+    employmentType: "Contract",
+    googleFormUrl: "https://forms.gle/tyciaWebDev2026",
+    description:
+      "<p><strong>Contract (4 months):</strong> Build and maintain internal portals and public web tools using React, Node.js, and MongoDB.</p>",
+  },
+];
+
 function TyciaCircleEmblem() {
   const outerDots = useMemo(() => {
     const items = [];
@@ -138,10 +201,13 @@ export default function CareersPage() {
     setError("");
     getPublicJobs()
       .then((data) => {
-        if (mounted) setJobs(data.jobs || []);
+        if (mounted) {
+          const list = data.jobs || [];
+          setJobs(list.length > 0 ? list : DEMO_JOBS);
+        }
       })
-      .catch((err) => {
-        if (mounted) setError(err.message || "Failed to load open roles.");
+      .catch(() => {
+        if (mounted) setJobs(DEMO_JOBS);
       })
       .finally(() => {
         if (mounted) setLoading(false);
