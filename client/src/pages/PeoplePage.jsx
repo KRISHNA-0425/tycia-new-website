@@ -1,15 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import LocomotiveScroll from "locomotive-scroll";
 import { TYCIA_DATA } from "../data/tyciaData";
 
-function HumaanCard({ person, isOffset, onSelect }) {
+gsap.registerPlugin(ScrollTrigger);
+
+function HumaanCard({ person, onSelect }) {
   return (
     <button
       type="button"
       onClick={() => onSelect(person)}
-      className={`group relative w-full text-left rounded-[28px] overflow-hidden bg-[#eef1f4] aspect-[4/5] shadow-[0_2px_14px_rgba(0,0,0,0.05)] focus:outline-none cursor-pointer ${
-        isOffset ? "lg:mt-14" : ""
-      }`}
+      className="humaan-card group relative w-full text-left rounded-[28px] overflow-hidden bg-[#eef1f4] aspect-[4/5] shadow-[0_2px_14px_rgba(0,0,0,0.05)] focus:outline-none cursor-pointer"
     >
       <img
         src={person.image}
@@ -21,7 +24,7 @@ function HumaanCard({ person, isOffset, onSelect }) {
           e.currentTarget.onerror = null;
           e.currentTarget.src = "/assets/img/avatar-placeholder.svg";
         }}
-        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        className="w-full h-full object-cover"
       />
 
       {/* Humaan-style floating bottom pill: FIRST NAME ONLY + Designation */}
@@ -39,6 +42,41 @@ function HumaanCard({ person, isOffset, onSelect }) {
   );
 }
 
+function HumaanStaggeredGrid({ items, cols = 4, onSelect }) {
+  const columns = useMemo(() => {
+    const buckets = Array.from({ length: cols }, () => []);
+    items.forEach((item, idx) => {
+      buckets[idx % cols].push(item);
+    });
+    return buckets;
+  }, [items, cols]);
+
+  const gridColsClass =
+    cols === 3
+      ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start mt-10"
+      : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start mt-10";
+
+  return (
+    <div className={`humaan-parallax-grid ${gridColsClass}`}>
+      {columns.map((colItems, colIdx) => {
+        const isOffset = colIdx % 2 === 1;
+        return (
+          <div
+            key={colIdx}
+            className={`flex flex-col gap-5 ${
+              isOffset ? "humaan-col-offset lg:mt-16" : "humaan-col-base"
+            }`}
+          >
+            {colItems.map((person) => (
+              <HumaanCard key={person.name} person={person} onSelect={onSelect} />
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function LinkedinIcon() {
   return (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -50,23 +88,139 @@ function LinkedinIcon() {
 export default function PeoplePage() {
   const { people } = TYCIA_DATA;
   const [selectedPerson, setSelectedPerson] = useState(null);
+  const pageRef = useRef(null);
 
   useEffect(() => {
     document.title = "People — Team, Leaders & Advisors | TYCIA Foundation";
   }, []);
 
+  useEffect(() => {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "auto";
+
+    const locomotiveScroll = new LocomotiveScroll({
+      lenisOptions: {
+        lerp: 0.1,
+        duration: 1.2,
+        smoothWheel: true,
+      },
+      scrollCallback: () => {
+        ScrollTrigger.update();
+      },
+    });
+
+    return () => {
+      locomotiveScroll.destroy();
+      document.documentElement.style.scrollBehavior = prevScrollBehavior;
+    };
+  }, []);
+
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Humaan-style reveal for hero breadcrumb, heading & lead
+      const heroTexts = root.querySelectorAll(".people-hero-reveal");
+      if (heroTexts.length) {
+        gsap.fromTo(
+          heroTexts,
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.1,
+            ease: "power3.out",
+          }
+        );
+      }
+
+      const sectionHeadings = gsap.utils.toArray(".people-section-reveal", root);
+      sectionHeadings.forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 26, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      });
+    });
+
+    mm.add(
+      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const grids = gsap.utils.toArray(".humaan-parallax-grid", root);
+        grids.forEach((grid) => {
+          const offsetCols = grid.querySelectorAll(".humaan-col-offset");
+          const baseCols = grid.querySelectorAll(".humaan-col-base");
+
+          if (offsetCols.length) {
+            gsap.fromTo(
+              offsetCols,
+              { y: 48 },
+              {
+                y: -48,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: grid,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.8,
+                },
+              }
+            );
+          }
+
+          if (baseCols.length) {
+            gsap.fromTo(
+              baseCols,
+              { y: -18 },
+              {
+                y: 18,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: grid,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.8,
+                },
+              }
+            );
+          }
+        });
+      }
+    );
+
+    return () => mm.revert();
+  }, []);
+
   return (
-    <>
+    <div ref={pageRef}>
       <section className="page-hero">
         <div className="container">
-          <div className="breadcrumb">
+          <div className="breadcrumb people-hero-reveal">
             <Link to="/">Home</Link> / <span>People</span>
           </div>
-          <h1>
+          <h1 className="people-hero-reveal">
             <span className="accent">The people behind TYCIA.</span>{" "}
             <span className="muted">Change lasts when led by people closest to the issue.</span>
           </h1>
-          <p className="lead">
+          <p className="lead people-hero-reveal">
             The builders keeping the organisation moving, the changemakers leading initiatives from
             lived experience, and the advisors bringing institutional wisdom. Click any portrait to
             read their story.
@@ -77,7 +231,7 @@ export default function PeoplePage() {
       {/* Group 1: The Team */}
       <section className="section">
         <div className="container">
-          <div className="section-header-stack">
+          <div className="section-header-stack people-section-reveal">
             <h2>
               <span className="accent">The team.</span>{" "}
               <span className="muted">
@@ -86,19 +240,10 @@ export default function PeoplePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start mt-8">
-            {people.team.map((person, idx) => (
-              <HumaanCard
-                key={person.name}
-                person={person}
-                isOffset={idx % 2 === 1}
-                onSelect={setSelectedPerson}
-              />
-            ))}
-          </div>
+          <HumaanStaggeredGrid items={people.team} cols={4} onSelect={setSelectedPerson} />
 
           {people.fieldTeamNote && (
-            <div className="mt-14 rounded-[22px] bg-[#f5f5f7] border border-black/8 p-7 md:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="mt-16 rounded-[22px] bg-[#f5f5f7] border border-black/8 p-7 md:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="max-w-3xl">
                 <span className="inline-block rounded-full bg-[#810831] text-white text-xs font-semibold px-3.5 py-1 mb-3">
                   {people.fieldTeamNote.title}
@@ -121,7 +266,7 @@ export default function PeoplePage() {
       {/* Group 2: Leaders Building Initiatives */}
       <section className="section section-soft">
         <div className="container">
-          <div className="section-header-stack">
+          <div className="section-header-stack people-section-reveal">
             <h2>
               <span className="accent">Leaders building initiatives.</span>{" "}
               <span className="muted">
@@ -130,23 +275,14 @@ export default function PeoplePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start mt-8">
-            {people.leaders.map((person, idx) => (
-              <HumaanCard
-                key={person.name}
-                person={person}
-                isOffset={idx % 2 === 1}
-                onSelect={setSelectedPerson}
-              />
-            ))}
-          </div>
+          <HumaanStaggeredGrid items={people.leaders} cols={4} onSelect={setSelectedPerson} />
         </div>
       </section>
 
       {/* Group 3: Advisors */}
       <section className="section">
         <div className="container">
-          <div className="section-header-stack">
+          <div className="section-header-stack people-section-reveal">
             <h2>
               <span className="accent">Advisors.</span>{" "}
               <span className="muted">
@@ -155,16 +291,7 @@ export default function PeoplePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start mt-8">
-            {people.advisors.map((person, idx) => (
-              <HumaanCard
-                key={person.name}
-                person={person}
-                isOffset={idx % 2 === 1}
-                onSelect={setSelectedPerson}
-              />
-            ))}
-          </div>
+          <HumaanStaggeredGrid items={people.advisors} cols={3} onSelect={setSelectedPerson} />
         </div>
       </section>
 
@@ -232,6 +359,6 @@ export default function PeoplePage() {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }
