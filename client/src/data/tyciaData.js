@@ -882,6 +882,7 @@ export const TYCIA_DATA = {
         role: "Social Development & Livelihoods Advisor",
         bio: "Richa brings experience in social development, entrepreneurship incubation and mentoring community-led initiatives, supporting grassroots livelihoods, self-sustaining models of change and community mobilisation.",
         image: "/assets/img/richa-team.webp",
+        imagePosition: "55% 20%",
         linkedin: "https://www.linkedin.com/in/richa-sundra-0472a5167/"
       },
       {
