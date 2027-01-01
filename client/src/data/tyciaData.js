@@ -678,261 +678,217 @@ export const TYCIA_DATA = {
   ],
 
   people: {
-    changemakers: [
+    team: [
       {
-        name: "Saanchi Marwaha",
-        role: "Trustee",
-        bio: "Trustee · Senior Leadership at TYCIA Foundation.",
+        name: "Saanchi",
+        role: "Co-Founder",
+        bio: "Part strategist, part institution-builder and perpetually curious, Saanchi enjoys connecting dots that don't ordinarily belong together. Her work spans education, entrepreneurship and leadership development. A Swedish Institute fellow, she brings a cross-sector perspective to her work at TYCIA, where she is interested in the journey from a promising idea to a thriving institution and in building the people and systems that make that journey possible.",
         image: "/assets/img/saanchi-team.webp",
         imagePosition: "center 10%",
-        category: "Senior Leadership",
         linkedin: "https://www.linkedin.com/in/saanchi-x-3b8190121/"
       },
       {
-        name: "Mohit Raj",
-        role: "Trustee",
-        bio: "Trustee · Senior Leadership at TYCIA Foundation.",
+        name: "Mohit",
+        role: "Co-Founder",
+        bio: "Mohit is an entrepreneur at heart, a systems thinker by instinct and someone who has never been particularly good at leaving a difficult problem alone. An Ashoka Fellow and Obama Scholar, he co-founded TYCIA and Project Second Chance, challenging conventional approaches to prison reform by putting incarcerated and formerly incarcerated people at the centre of designing solutions.",
         image: "/assets/img/mohit-team.webp",
         imagePosition: "center 10%",
-        category: "Senior Leadership",
         linkedin: "https://www.linkedin.com/in/mohitraj99/"
       },
       {
-        name: "Tabish Bilal",
-        role: "CEO",
-        bio: "CEO · Senior Leadership at TYCIA Foundation.",
+        name: "Tabish",
+        role: "Founding Team Member",
+        bio: "Tabish works at the intersection of youth leadership, social entrepreneurship and institutional building. With a background in social work and human resource management, he has spent over a decade building programmes, teams and partnerships across education, criminal justice and philanthropy. He co-designed the Leadership Collective and is an Acumen Fellow and Banyan Impact Fellow.",
         image: "/assets/img/tabish-team.webp",
         imagePosition: "center 10%",
-        category: "Senior Leadership",
         linkedin: "https://www.linkedin.com/in/tabishbilal1991/"
       },
       {
-        name: "Eleena George",
-        role: "Director",
-        bio: "Director · Senior Leadership at TYCIA Foundation.",
+        name: "Eleena",
+        role: "Founding Team Member",
+        bio: "Eleena has spent years asking what it actually takes to prevent violence against women. An Ashoka Fellow and founder of Project Unlearn, she works with incarcerated men and boys to unpack gender, masculinity, consent and violence. What began as a fellowship with Project Second Chance grew into a pioneering gender-transformative approach to prison reform.",
         image: "/assets/img/eleena-george.jpg",
         imagePosition: "center 38%",
-        category: "Senior Leadership",
         linkedin: "https://www.linkedin.com/in/eleena-george-763567148/"
       },
       {
-        name: "Isha Jauhar",
-        role: "Program Lead",
-        bio: "Program Lead · Jazba and Pathshala at TYCIA Foundation.",
-        image: "/assets/img/isha-jauhar.jpg",
-        imagePosition: "center 32%",
-        category: "Jazba and Pathshala",
-        linkedin: "https://www.linkedin.com/in/isha-jauhar-b38b32213/"
-      },
-      {
-        name: "Shubhra Aswal",
-        role: "Program Lead",
-        bio: "Program Lead · Project Second Chance - ALT at TYCIA Foundation.",
+        name: "Shubhra",
+        role: "Initiative Lead",
+        bio: "Shubhra brings curiosity, critical thinking and a deep interest in the relationship between justice, community and collective good. A postgraduate in Political Science from Delhi University, they have worked within the Project Second Chance ecosystem, exploring how people closest to a problem can become the architects of its solutions.",
         image: "/assets/img/shubhra-aswal.jpg",
-        imagePosition: "center 24%",
-        category: "Project Second Chance - ALT",
+        imagePosition: "center 20%",
         linkedin: "https://www.linkedin.com/in/shubhra-aswal-0a757114b/"
       },
       {
-        name: "Pranay Das",
-        role: "People and Culture Lead",
-        bio: "People and Culture Lead · People and Culture Team at TYCIA Foundation.",
+        name: "Isha",
+        role: "Initiative Lead",
+        bio: "Isha is interested in the kind of change that begins locally but refuses to stay small. With a background at FLAME University, she works on building grassroots leadership and community-driven solutions across TYCIA's initiatives, including Project Jazba and education programmes.",
+        image: "/assets/img/isha-jauhar.jpg",
+        imagePosition: "center 15%",
+        linkedin: "https://www.linkedin.com/in/isha-jauhar-b38b32213/"
+      },
+      {
+        name: "Pranay",
+        role: "People & Culture Lead",
+        bio: "Pranay looks after the people who make the work happen. At the intersection of people management, organisational development and workplace culture, he leads hiring, onboarding, performance, learning and employee experience so the people behind the impact never get lost in the process.",
         image: "/assets/img/pranay-das.jpg",
-        imagePosition: "center 20%",
-        category: "People and Culture Team",
+        imagePosition: "center 15%",
         linkedin: "https://www.linkedin.com/in/pranay-d-595993214/"
       },
       {
         name: "Harshit",
         role: "Finance Lead",
-        bio: "Finance Lead · Finance Team at TYCIA Foundation.",
+        bio: "Harshit keeps an eye on the numbers, the systems and the many moving parts that make responsible social impact possible. As Finance Lead, he ensures resources are accounted for, decisions are financially sound and the organisation has the discipline to turn ambitious plans into sustainable action.",
         image: "/assets/img/avatar-placeholder.svg",
-        category: "Finance Team",
         linkedin: "https://www.linkedin.com/search/results/people/?keywords=Harshit%20TYCIA"
       },
       {
-        name: "Azad",
-        role: "Field Lead",
-        bio: "Field Lead · Jazba/Healthcare at TYCIA Foundation.",
-        image: "/assets/img/avatar-placeholder.svg",
-        category: "Jazba/Healthcare",
-        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Azad%20TYCIA%20Jazba"
+        name: "Gagan",
+        role: "Tech Lead",
+        bio: "Gagan works on the technology that helps TYCIA do things better, smarter and at scale. From building and maintaining digital systems to finding practical ways of using technology to solve organisational and programme challenges, he brings the technical backbone to a very human enterprise.",
+        image: "/assets/img/gagandeep-singh.png",
+        imagePosition: "center 18%",
+        linkedin: "https://www.linkedin.com/in/gagandeep1278/"
       },
       {
-        name: "Azhar",
-        role: "Field Associate",
-        bio: "Field Associate · Jazba/Healthcare at TYCIA Foundation.",
-        image: "/assets/img/azhar.jpg",
-        imagePosition: "center 8%",
-        category: "Jazba/Healthcare",
-        linkedin: "https://www.linkedin.com/in/azharudinspeaks/"
-      },
-      {
-        name: "Mehreen",
-        role: "Field Associate",
-        bio: "Field Associate · Jazba/Healthcare at TYCIA Foundation.",
-        image: "/assets/img/avatar-placeholder.svg",
-        category: "Jazba/Healthcare",
-        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Mehreen%20TYCIA%20Jazba"
-      },
-      {
-        name: "Monica Goyal",
-        role: "Centre Head",
-        bio: "Centre Head · Pathshala at TYCIA Foundation.",
-        image: "/assets/img/avatar-placeholder.svg",
-        category: "Pathshala",
-        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Monica%20Goyal%20TYCIA"
-      },
-      {
-        name: "Sapna",
-        role: "Facilitator",
-        bio: "Facilitator · Pathshala at TYCIA Foundation.",
-        image: "/assets/img/sapna.jpg",
-        imagePosition: "center 8%",
-        category: "Pathshala",
-        linkedin: "https://www.linkedin.com/in/sapna-pandey-a74263218/"
-      },
-      {
-        name: "Shweta Mishra",
-        role: "Facilitator",
-        bio: "Facilitator · Pathshala at TYCIA Foundation.",
-        image: "/assets/img/avatar-placeholder.svg",
-        category: "Pathshala",
-        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Shweta%20Mishra%20TYCIA"
-      },
-      {
-        name: "Usha Bisht",
-        role: "Facilitator",
-        bio: "Facilitator · Pathshala at TYCIA Foundation.",
-        image: "/assets/img/avatar-placeholder.svg",
-        category: "Pathshala",
-        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Usha%20Bisht%20TYCIA"
-      },
-      {
-        name: "Vani Nigam",
-        role: "Project Associate",
-        bio: "Project Associate · Project Second Chance - ALT at TYCIA Foundation.",
+        name: "Vani",
+        role: "Criminal Justice Associate",
+        bio: "Vani works in the complex world of criminal justice, contributing to making legal information, assistance and access to justice more accessible. She brings an operational lens to a space where even small interventions can make a very real difference to someone's life.",
         image: "/assets/img/vani-nigam.jpg",
-        imagePosition: "center 38%",
-        category: "Project Second Chance - ALT",
+        imagePosition: "center 15%",
         linkedin: "https://www.linkedin.com/in/vani-nigam-9b3852168/"
       },
       {
         name: "Tanishqua",
-        role: "Project Associate",
-        bio: "Project Associate · Project Second Chance - ALT at TYCIA Foundation.",
+        role: "Criminal Justice Associate",
+        bio: "Tanishqua is part of the team working to make the criminal justice system more accessible, responsive and humane, engaging with the realities of the prison ecosystem and supporting interventions that place dignity, rehabilitation and opportunity at the centre.",
         image: "/assets/img/avatar-placeholder.svg",
-        category: "Project Second Chance - ALT",
         linkedin: "https://www.linkedin.com/search/results/people/?keywords=Tanishqua%20TYCIA"
       },
       {
-        name: "Javid Ahmad Lone",
-        role: "Driver",
-        bio: "Driver · Healthcare at TYCIA Foundation.",
+        name: "Khushbu",
+        role: "Criminal Justice Associate",
+        bio: "Khushbu is part of the team turning the idea of second chances into something tangible. Working within TYCIA's criminal justice initiatives, she contributes to the everyday work of engaging people, supporting interventions and strengthening pathways towards rehabilitation and reintegration.",
         image: "/assets/img/avatar-placeholder.svg",
-        category: "Healthcare",
-        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Javid%20Ahmad%20Lone%20TYCIA"
-      },
+        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Khushbu%20Kumari%20TYCIA"
+      }
+    ],
+    fieldTeamNote: {
+      title: "Field Team · 30+ members",
+      bio: "The people who make sure the work doesn't remain a presentation, a strategy document or an ambitious Excel sheet. Spread across geographies and communities, TYCIA's field team works directly with children, families, entrepreneurs, young people and people navigating the criminal justice system."
+    },
+    leaders: [
       {
-        name: "Ishrat Hussain",
-        role: "Technician",
-        bio: "Technician · Healthcare at TYCIA Foundation.",
-        image: "/assets/img/avatar-placeholder.svg",
-        category: "Healthcare",
-        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Ishrat%20Hussain%20TYCIA"
-      },
-      {
-        name: "Zahir",
-        role: "Technician",
-        bio: "Technician · Healthcare at TYCIA Foundation.",
-        image: "/assets/img/avatar-placeholder.svg",
-        category: "Healthcare",
-        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Zahir%20TYCIA"
-      },
-      {
-        name: "Shivani Kumar",
-        role: "Project Associate",
-        bio: "Project Associate · Project Second Chance at TYCIA Foundation.",
-        image: "/assets/img/shivani-kumar.jpg",
-        imagePosition: "center 8%",
-        category: "Project Second Chance",
-        linkedin: "https://www.linkedin.com/in/shivani-kumari-b91bb837b/"
-      },
-      {
-        name: "Lakhan Lal",
-        role: "Project Associate",
-        bio: "Project Associate · Project Second Chance at TYCIA Foundation.",
-        image: "/assets/img/avatar-placeholder.svg",
-        category: "Project Second Chance",
-        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Lakhan%20Lal%20TYCIA"
-      },
-      {
-        name: "Karan Kumar",
-        role: "Project Associate",
-        bio: "Project Associate · Project Second Chance - Eco-Reform at TYCIA Foundation.",
+        name: "Karan",
+        role: "Eco-Reform",
+        bio: "Karan's experience of the prison system led him to question how the spaces in which people are incarcerated affect their health, dignity and everyday lives. Through Eco-Reform, he brings together climate resilience, public health and sustainable design to rethink prison infrastructure.",
         image: "/assets/img/karan-kumar.jpg",
-        imagePosition: "center 12%",
-        category: "Project Second Chance - Eco-Reform",
+        imagePosition: "center 15%",
         linkedin: "https://www.linkedin.com/in/karan-kumar-61746b2b6/"
       },
       {
-        name: "Khushbu Kumari",
-        role: "Project Coordinator",
-        bio: "Project Coordinator · Gender Justice at TYCIA Foundation.",
-        image: "/assets/img/avatar-placeholder.svg",
-        category: "Gender Justice",
-        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Khushbu%20Kumari%20TYCIA"
+        name: "Shivani",
+        role: "Rihaai",
+        bio: "Through Rihaai, Shivani works on a problem that often remains invisible: people who have been granted bail but remain in prison because they cannot meet financial or procedural requirements for release, helping eligible prisoners access the Support to Poor Prisoners Scheme.",
+        image: "/assets/img/shivani-kumar.jpg",
+        imagePosition: "center 15%",
+        linkedin: "https://www.linkedin.com/in/shivani-kumari-b91bb837b/"
       },
       {
-        name: "Mohan Singh Panwar",
-        role: "Project Associate",
-        bio: "Project Associate · APV at TYCIA Foundation.",
+        name: "Lakhan",
+        role: "Unlearn",
+        bio: "Lakhan has helped design and facilitate Unlearn, an initiative that creates spaces for young men and boys to question deeply held ideas around gender, masculinity and violence, bringing difficult conversations into the room to explore change.",
         image: "/assets/img/avatar-placeholder.svg",
-        category: "APV",
+        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Lakhan%20Lal%20TYCIA"
+      },
+      {
+        name: "Akhilesh",
+        role: "U-Turn",
+        bio: "Drawing on his own experience of incarceration, Akhilesh designed U-Turn, a peer-led mental health intervention for people entering prison through orientation, peer support and facilitated workshops.",
+        image: "/assets/img/avatar-placeholder.svg"
+      },
+      {
+        name: "Avneesh",
+        role: "Kunji",
+        bio: "Avneesh helped build Kunji, a helpline connecting people leaving prison with support for employment, healthcare, legal assistance and reintegration, and has shared this work at TEDxGateway.",
+        image: "/assets/img/avatar-placeholder.svg"
+      },
+      {
+        name: "Rahul",
+        role: "ALT",
+        bio: "Rahul co-developed ALT, bringing technology and legal literacy together to help undertrial prisoners and their families access legal information, understand their cases and identify pathways to support.",
+        image: "/assets/img/avatar-placeholder.svg"
+      },
+      {
+        name: "Azad",
+        role: "Project Jazba – Entrepreneurship & Health",
+        bio: "Azad leads ground operations at Project Jazba, working closely with communities in Kashmir's border villages to translate local ideas into entrepreneurship and health initiatives.",
+        image: "/assets/img/avatar-placeholder.svg",
+        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Azad%20TYCIA%20Jazba"
+      },
+      {
+        name: "Azhar",
+        role: "Project Jazba – Education & Media",
+        bio: "Azhar is part of the team building Project Jazba's work in Kashmir's border villages across education and independent media, creating opportunities for local communities to shape their own learning spaces and narratives.",
+        image: "/assets/img/azhar.jpg",
+        imagePosition: "center 15%",
+        linkedin: "https://www.linkedin.com/in/azharudinspeaks/"
+      },
+      {
+        name: "Prakash",
+        role: "PASS",
+        bio: "Prakash is a co-founder of PASS, working with young people in Delhi's urban settlements on climate change and youth leadership through experiential learning and community-led action.",
+        image: "/assets/img/prakash-team.webp",
+        linkedin: "https://in.linkedin.com/in/prakash-raikwar-44a5aa389"
+      },
+      {
+        name: "Tousif",
+        role: "1000&You",
+        bio: "Tousif is part of the leadership behind 1000&You, a community-led education initiative working with children from the Korku community in Madhya Pradesh to strengthen learning and school readiness, with particular attention to girls.",
+        image: "/assets/img/tousif-team.webp",
+        linkedin: "https://in.linkedin.com/in/tousif-ali-shah-7b5712184"
+      },
+      {
+        name: "Pramila",
+        role: "1000&You",
+        bio: "Pramila works with 1000&You to strengthen educational opportunities for children in Korku communities, supporting children—particularly girls—to continue learning and pursue their aspirations.",
+        image: "/assets/img/pramila-team.webp"
+      },
+      {
+        name: "Monica",
+        role: "Pathshala",
+        bio: "Monica leads and manages Pathshala, TYCIA's community learning initiative in Pochanpur, Delhi, creating a consistent and engaging learning environment where children build foundational skills and explore new interests.",
+        image: "/assets/img/avatar-placeholder.svg",
+        linkedin: "https://www.linkedin.com/search/results/people/?keywords=Monica%20Goyal%20TYCIA"
+      },
+      {
+        name: "Mohan",
+        role: "APV School",
+        bio: "Mohan leads and manages APV School, translating its educational philosophy into everyday practice and fostering curiosity, independent thinking and holistic learning.",
+        image: "/assets/img/avatar-placeholder.svg",
         linkedin: "https://www.linkedin.com/search/results/people/?keywords=Mohan%20Singh%20Panwar%20TYCIA"
-      },
-      {
-        name: "Gagandeep Singh",
-        role: "Tech Team Lead",
-        bio: "Tech Team Lead at TYCIA Tech, leading both the AI and development teams. Drives intelligent workflows and product delivery across TYCIA's digital initiatives.",
-        image: "/assets/img/gagandeep-singh.png",
-        imagePosition: "center 8%",
-        category: "TYCIA Tech",
-        linkedin: "https://www.linkedin.com/in/gagandeep1278/"
-      },
-      {
-        name: "Ayush Dixit",
-        role: "AI Developer",
-        bio: "Handles AI engineering and intelligent automation at TYCIA Tech, building data-driven solutions that support TYCIA Foundation's programs.",
-        image: "/assets/img/ayush-dixit.jpg",
-        imagePosition: "center 28%",
-        category: "TYCIA Tech",
-        linkedin: "https://www.linkedin.com/in/ayush-dixit-0b789230b/"
-      },
-      {
-        name: "Krishna Sinha",
-        role: "Full-Stack Developer",
-        bio: "Full-stack developer at TYCIA Tech, architecting and maintaining both backend APIs and frontend web applications across TYCIA's platforms.",
-        image: "/assets/img/krishna-sinha.jpg",
-        imagePosition: "center 28%",
-        category: "TYCIA Tech",
-        linkedin: "https://www.linkedin.com/in/krishna-sinha-86097330a/"
       }
     ],
-    team: [
-      { name: "Eleena George", role: "Lead, Criminal Justice", bio: "Sociology (AUD); leads contextualised education inside Delhi NCR prisons.", status: "Verify 2026 role", image: "/assets/img/eleena-george.jpg", linkedin: "https://www.linkedin.com/in/eleena-george-763567148/" },
-      { name: "Prakash Raikwar", role: "Lead, Community Initiatives", bio: "Leads urban migrant youth, health, sanitation, and street-theatre outreach in Delhi.", status: "Verify 2026 role", image: "/assets/img/prakash-team.webp", linkedin: "https://in.linkedin.com/in/prakash-raikwar-44a5aa389" },
-      { name: "Tousif Alishah", role: "Lead, Tribal Rights", bio: "Joined 2018; leads Korku education and tribal livelihoods in Madhya Pradesh.", status: "Verify 2026 role", image: "/assets/img/tousif-team.webp", linkedin: "https://in.linkedin.com/in/tousif-ali-shah-7b5712184" },
-      { name: "Richa Sundra", role: "Lead, Livelihoods", bio: "8+ years incubating sustainable livelihood and health projects for young women.", status: "Verify 2026 role", image: "/assets/img/richa-team.webp", linkedin: "https://www.linkedin.com/in/richa-sundra-0472a5167/" },
-      { name: "Rayan Mehta", role: "Lead, Ground Reporting & Communications", bio: "Journalism (Osmania); documents community response and field stories.", status: "Verify 2026 role", image: "/assets/img/rayan-team.webp", linkedin: "https://in.linkedin.com/in/rayanmehta" },
-      { name: "Vishwas Bhutani", role: "Finance, Admin & HR", bio: "Commerce graduate (DU) supporting organisational finance and operations.", status: "Verify 2026 role", image: "/assets/img/vishwas-team.webp", linkedin: "https://www.linkedin.com/in/vishwas-bhutani-106453136/" },
-      { name: "Navdha Mehra", role: "Admin, Finance & HR", bio: "Economics postgraduate supporting HR systems and financial administration.", status: "Verify 2026 role", image: "/assets/img/navdha-team.webp", linkedin: "https://in.linkedin.com/in/navdha-mehra-53ba841b9" }
-    ],
-    advisorsAlumni: [
-      { name: "Sudhir Yadav, IPS (Retd.)", role: "Co-Founder, Project Second Chance", bio: "Former DG of Delhi Prisons; co-founded Project Second Chance in 2017 to institutionalise prison reform.", image: "/assets/img/sudhir-yadav.jpg" },
-      { name: "Tabish Bilal", role: "Co-Founder, Fundable Inc. | TYCIA Alumni Lead", bio: "Led Criminal Justice & Youth Education at TYCIA before co-founding Fundable Inc. in 2022.", image: "/assets/img/tabish-team.webp", linkedin: "https://www.linkedin.com/in/tabishbilal1991/" },
-      { name: "Lindsay Saligman", role: "Co-Founder, Fundable Inc. | Drafting & Reporting", bio: "US-trained legal practitioner; supported TYCIA drafting before co-founding Fundable Inc. in 2022.", image: "/assets/img/lindsay-team.webp", linkedin: "https://www.linkedin.com/in/lindsay-saligman-15b663b8/" },
-      { name: "Global Advisory Engagements", role: "Ecosystem Stewardship (Mohit Raj)", bio: "Advisor to AIF Banyan Impact Fellowship, GivFunds Singapore, and 360Plus Foundation USA.", image: "/assets/img/mohit-team.webp", linkedin: "https://www.linkedin.com/in/mohitraj99" }
+    advisors: [
+      {
+        name: "Sudhir",
+        role: "Former DG, Delhi Prisons",
+        bio: "A former Director General of Delhi Prisons, Sudhir played an instrumental role in opening the doors for TYCIA's work inside Tihar Jail and laying the groundwork for Project Second Chance.",
+        image: "/assets/img/sudhir-yadav.jpg"
+      },
+      {
+        name: "Richa",
+        role: "Social Development & Livelihoods Advisor",
+        bio: "Richa brings experience in social development, entrepreneurship incubation and mentoring community-led initiatives, supporting grassroots livelihoods, self-sustaining models of change and community mobilisation.",
+        image: "/assets/img/richa-team.webp",
+        linkedin: "https://www.linkedin.com/in/richa-sundra-0472a5167/"
+      },
+      {
+        name: "Sridar",
+        role: "Former Chairman & CEO, KPMG India",
+        bio: "A veteran business leader, investor and former Chairman and CEO of KPMG India, Sridar brings decades of experience in institution-building, corporate governance and strategic leadership, and is associated with 360Plus Foundation.",
+        image: "/assets/img/avatar-placeholder.svg"
+      }
     ]
   },
 
@@ -942,10 +898,10 @@ export const TYCIA_DATA = {
       type: "Essays & Publications",
       title: "Democratising and Decentralising Philanthropy in India",
       author: "Mohit Raj",
-      date: "Thought Leadership • 3 min read",
+      date: "American India Foundation",
       geography: "India & Diaspora",
       tag: "Trust-Based Philanthropy",
-      summary: "Why ~70% of international funding concentrates in three metros—and how trust-based giving can reach grassroots leaders.",
+      summary: "Why nearly 70% of international funding concentrates in Delhi, Mumbai, and Bengaluru—and how trust-based, multi-year backing can reach non-upper-caste, minority, rural, and women leaders.",
       body: [
         "Nearly 70% of international donor funding in India flows to organisations in Delhi, Mumbai, and Bengaluru (Dalberg), while less than 10% of Indian foundation funds directly target marginalised communities (CSIP).",
         "Closing this familiarity gap requires six commitments: spotlighting grassroots leaders, local storytelling, transparent metrics, multi-year core funding, linguistic sensitivity, and direct diaspora engagement."
@@ -954,15 +910,28 @@ export const TYCIA_DATA = {
     {
       id: "climate-extreme-poverty",
       type: "Essays & Publications",
-      title: "Centering Extreme Poverty in Data-Driven Climate Solutions",
+      title: "Bridging the Gap: Centering Extreme Poverty in Data-Driven Climate Change Solutions",
       author: "Mohit Raj",
-      date: "Thought Leadership • 3 min read",
+      date: "American India Foundation",
       geography: "Global South / Rural India",
       tag: "Climate & Livelihoods",
       summary: "With 80%+ of the extreme poor in climate-hazard regions, climate action must focus on local adaptation and resilient livelihoods.",
       body: [
         "Over 80% of the world's extreme poor live in climate-hazard regions, and climate shocks could push 100M more into poverty by 2030 (World Bank).",
         "Drawing on grassroots precedents and our own lessons from Social Farm in Madhya Pradesh, durable climate resilience pairs local adaptation with risk-buffered rural livelihoods."
+      ]
+    },
+    {
+      id: "embracing-longevity-revolution",
+      type: "Essays & Publications",
+      title: "Embracing the Longevity Revolution",
+      author: "Mohit Raj",
+      date: "American India Foundation",
+      geography: "India & Global",
+      tag: "Social Innovation",
+      summary: "Exploring how demographic shifts call for rethinking community care, dignity, and intergenerational social infrastructure.",
+      body: [
+        "Published with American India Foundation, this essay examines how longer lifespans reshape community support systems and inclusive social design."
       ]
     },
     {
@@ -1021,5 +990,41 @@ export const TYCIA_DATA = {
         "Across policy and academic forums, TYCIA advocates shifting institutional power toward leaders closest to inequality."
       ]
     }
+  ],
+
+  insightsMedia: [
+    { no: 1, title: "In Jails Across India, 3 Friends Are Giving 11000+ Prisoners the Chance They Deserve", publication: "The Better India", initiative: "Project Second Chance" },
+    { no: 2, title: "Prison Reform Begins Where Apathy Ends", publication: "India Development Review", initiative: "Mohit Raj & Saanchi Marwaha" },
+    { no: 3, title: "Transforming the Criminal Justice System", publication: "Hindustan Times", initiative: "Eleena George · Unlearn" },
+    { no: 4, title: "Stories, Sketches and Colour Zones: Ex-prisoners Decode Jail Life to Benefit New Inmates", publication: "101Reporters", initiative: "Prison reform" },
+    { no: 5, title: "Reimagining Prisons via Stories of Second Chances", publication: "The Times of India", initiative: "India Prison Voices" },
+    { no: 6, title: "Reforming Under-Trials at Asia's Biggest Jail Through a Life-Skills Curriculum", publication: "Gender Justice Project", initiative: "Eleena George · Unlearn" },
+    { no: 7, title: "Women Lead Kupwara's Walnut Revolution", publication: "Media India Group", initiative: "Shafia · Project Jazba" },
+    { no: 8, title: "In Kashmir's Twin Villages, Women Are Crafting New Lives", publication: "Kashmir Observer", initiative: "Women entrepreneurs · Jazba" },
+    { no: 9, title: "The Four Women Taking Kashmir's Sozni Beyond Its Villages", publication: "Kashmir Observer", initiative: "Textile entrepreneurs · Jazba" },
+    { no: 10, title: "A Radio Jockey's Second Act in Kashmir's Dry-Fruit Trade", publication: "Kashmir Observer", initiative: "Shakeela · Jazba" },
+    { no: 11, title: "Indian Army and Partners Launch Project Jazba to Boost Tourism, Empower Local Communities in Kashmir", publication: "Kashmir Images", initiative: "Project Jazba" },
+    { no: 12, title: "50 Families of Kupwara Receive Support to Improve Their Economic Conditions", publication: "Greater Kashmir", initiative: "Project Jazba" },
+    { no: 13, title: "Aijaz Ahmad Ganie: A Voice Redefining Kashmir's Identity", publication: "Kupwara Times", initiative: "Aijaz Ahmad Ganie" },
+    { no: 14, title: "Pagdandi Yatra 2020: Photo Journal", publication: "American India Foundation", initiative: "Youth Leadership" },
+    { no: 15, title: "Ancient Farmers in the Modern World", publication: "American India Foundation", initiative: "Tribal communities" },
+    { no: 16, title: "Stories of Change – Volume II", publication: "Azim Premji University", initiative: "Project Unlearn" },
+    { no: 17, title: "What They Teach Us in Management School Helps Us as Social Entrepreneurs", publication: "Apeejay Newsroom", initiative: "Saanchi & Mohit" },
+    { no: 18, title: "This Daan Utsav, Donate to Help Vendors Restart Livelihood", publication: "The Times of India", initiative: "Livelihoods" },
+    { no: 19, title: "Free Auto Ambulance Service for COVID-19 Patients Launched in Delhi", publication: "NDTV", initiative: "COVID Response" },
+    { no: 20, title: "Ceramics Project Brings Training to Jail Inmates", publication: "Hindustan Times", initiative: "Project Second Chance" }
+  ],
+
+  insightsPodcasts: [
+    { no: 1, title: "Reimagining Prisons: Why Prisoners Deserve a Second Chance", leader: "Mohit Raj", platform: "TEDxGateway" },
+    { no: 2, title: "TEDxJIM Indore", leader: "Eleena George", platform: "TEDx" },
+    { no: 3, title: "Prisons@Work: Incarceration and the Indian Prison System", leader: "Mohit Raj", platform: "The WorkWise Pod" },
+    { no: 4, title: "Value Circle Leader Spotlight", leader: "Mohit Raj", platform: "toolbox INDIA Foundation" },
+    { no: 5, title: "Government's Efforts in Prison Reforms and Improving Inmate Welfare", leader: "Mohit Raj", platform: "The Statesman Talk" },
+    { no: 6, title: "Let's Chaat: A Story of Connection", leader: "1000&You", platform: "American India Foundation" },
+    { no: 7, title: "Project Jazba – Multimedia Coverage", leader: "Entrepreneurs & community leaders", platform: "Multiple media platforms" },
+    { no: 8, title: "TEDxGateway (Kunji Post-Release Helpline, 2024)", leader: "Avneesh Kumar · Kunji", platform: "TEDxGateway" },
+    { no: 9, title: "Stories of Change – Institutional Case Study (2021)", leader: "Project Unlearn", platform: "Azim Premji University" },
+    { no: 10, title: "India Prison Voices – Exhibition & Dialogues (2026)", leader: "Project Second Chance", platform: "India Prison Voices" }
   ]
 };
