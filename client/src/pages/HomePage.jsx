@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TYCIA_DATA } from "../data/tyciaData";
 import { formatDomain } from "../utils/format";
 import OscillatoryShelf from "../components/OscillatoryShelf";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CARD_META = {
   "project-jazba": { isDark: true, bg: "#14181c" },
@@ -24,6 +28,78 @@ const SHELF_ORDER = [
   "eco-reform",
   "wings-for-her",
   "leadership-collective",
+];
+
+const IMPACT_KPIS = [
+  {
+    target: 18,
+    suffix: "",
+    label: "Initiatives Incubated",
+    sub: "Across Conflict Regions, Education, Youth Leadership & Criminal Justice",
+  },
+  {
+    target: 11000,
+    suffix: "+",
+    label: "Incarcerated Youth Reached",
+    sub: "Through Project Second Chance, Unlearn, Kunji & prison reform cohorts",
+  },
+  {
+    target: 8000,
+    suffix: "+",
+    label: "Border-Village Residents",
+    sub: "200+ locally owned enterprises launched in North Kashmir via Project Jazba",
+  },
+  {
+    target: 6000,
+    suffix: "+",
+    label: "Students in 42 Pathshalas",
+    sub: "16+ years of context-first bridge education, STEM & rural smart classrooms",
+  },
+];
+
+const FOCUS_PILLARS = [
+  {
+    num: "01",
+    themeId: "conflict",
+    title: "Regions of Conflict",
+    desc: "Border-village enterprise incubation, mental health, and community dignity along North Kashmir's Line of Control.",
+  },
+  {
+    num: "02",
+    themeId: "education",
+    title: "Education",
+    desc: "Bridge schools, girls' STEM mentorship, Korku mother-tongue resources, and Himalayan smart classrooms.",
+  },
+  {
+    num: "03",
+    themeId: "youth",
+    title: "Youth Leadership",
+    desc: "Immersive rural and urban leadership cohorts moving young people from empathy to institutional stewardship.",
+  },
+  {
+    num: "04",
+    themeId: "criminal-justice",
+    title: "Criminal Justice",
+    desc: "Prison schools, legal aid, post-release helplines, gender-transformative workshops, and eco-reform.",
+  },
+];
+
+const INCUBATION_PHASES = [
+  {
+    phase: "Phase 01 · Before",
+    title: "Deep Field Discovery",
+    desc: "Listening inside communities, identifying proximate leaders with lived clarity, and scoping real structural bottlenecks.",
+  },
+  {
+    phase: "Phase 02 · During",
+    title: "Capital & Scaffolding",
+    desc: "Patient stage-zero funding, legal hosting, financial stewardship, curriculum design, and hands-on operational mentoring.",
+  },
+  {
+    phase: "Phase 03 · After",
+    title: "Independent Scale",
+    desc: "Graduating durable, locally governed institutions—or embedding proven models into public systems for long-term impact.",
+  },
 ];
 
 const DIFF_DETAILS = {
@@ -82,11 +158,22 @@ const DIFF_DETAILS = {
 const STORY_META = {
   "decentralising-philanthropy": { img: "/assets/img/fundable-cover.webp", bg: "#ffffff" },
   "climate-extreme-poverty": { img: "/assets/img/social-farm-cover.webp", bg: "#fbf2d5" },
+  "embracing-longevity-revolution": { img: "/assets/img/story-hero.webp", bg: "#fceef3" },
   "noor-ayesha-story": { img: "/assets/img/unnati-1.webp", bg: "#eaf4ff" },
   "disha-story": { img: "/assets/img/digital-mount-1.jpg", bg: "#fceef3" },
   "social-farm-learning": { img: "/assets/img/korku-1.webp", bg: "#e2f5ea" },
   "tedx-talks": { img: "/assets/img/youth-1.webp", bg: "#ffffff" },
 };
+
+const RECOGNITION_LOGOS = [
+  { src: "/assets/logos/obama.webp", alt: "Obama Foundation Scholars" },
+  { src: "/assets/logos/ashoka.png", alt: "Ashoka Fellow" },
+  { src: "/assets/logos/salzburg.png", alt: "Salzburg Global Seminar" },
+  { src: "/assets/logos/swedish-institute.webp", alt: "Swedish Institute" },
+  { src: "/assets/logos/aif.png", alt: "American India Foundation" },
+  { src: "/assets/logos/amex.png", alt: "American Express Leadership Academy" },
+  { src: "/assets/logos/ted.png", alt: "TEDx" },
+];
 
 const ARROW_SVG = (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -102,26 +189,110 @@ const PLUS_SVG = (
 );
 
 export default function HomePage() {
-  const { initiatives, incubationStages, insights } = TYCIA_DATA;
+  const { initiatives, incubationStages, insights, themes } = TYCIA_DATA;
   const shelfItems = SHELF_ORDER.map((id) => initiatives.find((i) => i.id === id)).filter(Boolean);
 
   const [activeSeg, setActiveSeg] = useState(0);
   const [modalContent, setModalContent] = useState(null);
-  const dialogRef = useRef(null);
+  const pageRef = useRef(null);
 
   useEffect(() => {
     document.title = "TYCIA Foundation — Backing People Who Build Solutions";
   }, []);
 
   useEffect(() => {
-    const dlg = dialogRef.current;
-    if (!dlg) return;
-    if (modalContent && typeof dlg.showModal === "function" && !dlg.open) {
-      dlg.showModal();
-    } else if (!modalContent && dlg.open) {
-      dlg.close();
-    }
+    if (!modalContent) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setModalContent(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [modalContent]);
+
+  // Hero choreography, photo scroll parallax & KPI count-up animations
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // 1. Staggered hero entrance
+      gsap.fromTo(
+        root.querySelectorAll(".hero-stagger"),
+        { y: 22, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+        }
+      );
+
+      // 2. Smooth scroll parallax on hero photo
+      const heroImg = root.querySelector(".ngo-hero-photo img");
+      if (heroImg) {
+        gsap.fromTo(
+          heroImg,
+          { scale: 1.08, yPercent: -5 },
+          {
+            scale: 1.08,
+            yPercent: 5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".ngo-hero",
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+
+      // 3. Subtle floating proof card lift on scroll
+      const floatCard = root.querySelector(".ngo-hero-float-card");
+      if (floatCard) {
+        gsap.fromTo(
+          floatCard,
+          { y: 12 },
+          {
+            y: -14,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".ngo-hero",
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+
+      // 4. Animated KPI count-up on scroll into view
+      const counters = root.querySelectorAll("[data-count-target]");
+      counters.forEach((el) => {
+        const target = Number(el.getAttribute("data-count-target") || 0);
+        const suffix = el.getAttribute("data-count-suffix") || "";
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 1.4,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+            once: true,
+          },
+          onUpdate: () => {
+            el.textContent = `${Math.round(obj.val).toLocaleString("en-IN")}${suffix}`;
+          },
+        });
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
 
   const openDiffModal = (key) => {
     const item = DIFF_DETAILS[key];
@@ -140,30 +311,24 @@ export default function HomePage() {
   const activeStage = incubationStages[activeSeg];
 
   return (
-    <>
-      {/* FFWD-style Top Context Announcement Bar */}
-      <div className="ngo-announcement-bar">
-        15+ years backing frontline leaders — from Tihar prisons to Kashmir&rsquo;s border villages.
-        <Link to="/portfolio">Explore all 18 initiatives &rarr;</Link>
-      </div>
-
-      {/* Editorial NGO Accelerator Hero (Atma + Villgro + FFWD Inspired) */}
+    <div ref={pageRef}>
+      {/* BAND 1: EDITORIAL NGO ACCELERATOR HERO (Atma + Villgro + FFWD) */}
       <section className="ngo-hero">
         <div className="container">
           <div className="ngo-hero-grid">
             <div>
-              <span className="ngo-eyebrow">
+              <span className="ngo-eyebrow ngo-mono-label hero-stagger">
                 Social Enterprise &amp; Leadership Incubator &middot; Est. 2010
               </span>
-              <h1 className="ngo-hero-title">
+              <h1 className="ngo-hero-title hero-stagger">
                 Turning <em>lived experience</em> into lasting institutions.
               </h1>
-              <p className="ngo-hero-lead">
+              <p className="ngo-hero-lead hero-stagger">
                 TYCIA Foundation backs proximate leaders across conflict regions, education, youth
                 leadership, and criminal justice with patient capital, incubation, and systems
                 support.
               </p>
-              <div className="ngo-hero-actions">
+              <div className="ngo-hero-actions hero-stagger">
                 <Link className="ngo-btn-primary" to="/portfolio">
                   Explore 18 Initiatives &rarr;
                 </Link>
@@ -173,7 +338,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="ngo-hero-visual">
+            <div className="ngo-hero-visual hero-stagger">
               <div className="ngo-hero-photo">
                 <img
                   src="/assets/img/jazba-cover.webp"
@@ -185,7 +350,6 @@ export default function HomePage() {
                 />
               </div>
 
-              {/* Atma-style Floating Proof Card */}
               <div className="ngo-hero-float-card" aria-label="Key impact highlights">
                 <div className="ngo-hero-float-stat">
                   <strong>15+ Yrs</strong>
@@ -205,8 +369,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Focus Area Quick Rail */}
-          <nav className="category-rail" aria-label="Explore by category" style={{ marginTop: "48px" }}>
+          <nav className="category-rail hero-stagger" aria-label="Explore by category" style={{ marginTop: "48px" }}>
             <Link className="cat-tile" to="/theme?theme=conflict">
               <div className="cat-thumb">
                 <img src="/assets/img/jazba-cover.webp" alt="Regions of Conflict" width="120" height="78" decoding="async" />
@@ -215,13 +378,13 @@ export default function HomePage() {
             </Link>
             <Link className="cat-tile" to="/theme?theme=education">
               <div className="cat-thumb">
-                <img src="/assets/img/livelihood-1.webp" alt="Education" />
+                <img src="/assets/img/livelihood-1.webp" alt="Education" width="120" height="78" decoding="async" />
               </div>
               <span className="cat-label">Education</span>
             </Link>
             <Link className="cat-tile" to="/theme?theme=youth">
               <div className="cat-thumb">
-                <img src="/assets/img/youth-1.webp" alt="Youth Leadership" />
+                <img src="/assets/img/youth-1.webp" alt="Youth Leadership" width="120" height="78" decoding="async" />
               </div>
               <span className="cat-label">Youth Leadership</span>
             </Link>
@@ -231,21 +394,21 @@ export default function HomePage() {
               </div>
               <span className="cat-label">Criminal Justice</span>
             </Link>
-            <Link className="cat-tile" to="/portfolio">
+            <Link className="cat-tile" to="/portfolio#incubation">
               <div className="cat-thumb">
-                <img src="/assets/img/pagdandi-1.webp" alt="How We Incubate" />
+                <img src="/assets/img/pagdandi-1.webp" alt="How We Incubate" width="120" height="78" decoding="async" />
               </div>
               <span className="cat-label">Incubation</span>
             </Link>
             <Link className="cat-tile" to="/people">
               <div className="cat-thumb">
-                <img src="/assets/img/mohit-team.webp" alt="People" style={{ objectPosition: "center 18%" }} />
+                <img src="/assets/img/mohit-team.webp" alt="People" width="120" height="78" decoding="async" style={{ objectPosition: "center 18%" }} />
               </div>
               <span className="cat-label">People</span>
             </Link>
             <Link className="cat-tile" to="/insights">
               <div className="cat-thumb">
-                <img src="/assets/img/unnati-1.webp" alt="Insights and Stories" />
+                <img src="/assets/img/unnati-1.webp" alt="Insights and Stories" width="120" height="78" decoding="async" />
               </div>
               <span className="cat-label">Insights</span>
             </Link>
@@ -258,26 +421,17 @@ export default function HomePage() {
           </nav>
         </div>
 
-        {/* Villgro-inspired organic curved bottom edge */}
-        <svg
-          className="ngo-hero-curve"
-          viewBox="0 0 1440 36"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M0,0 C360,36 1080,36 1440,0 L1440,36 L0,36 Z"
-            fill="#ffffff"
-          />
+        <svg className="ngo-hero-curve" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 C360,36 1080,36 1440,0 L1440,36 L0,36 Z" fill="#ffffff" />
         </svg>
       </section>
 
-      {/* IMPACT PROOF BAND (Atma + Villgro + FFWD Pattern) */}
-      <section className="ngo-impact-band" aria-label="Verified field impact">
+      {/* BAND 2: ANIMATED VERIFIED FIELD IMPACT KPIs */}
+      <section className="ngo-band-white" aria-label="Verified field impact">
         <div className="container">
           <div className="ngo-impact-header">
             <div>
-              <span className="ngo-eyebrow">Verified Field Impact &middot; Since 2010</span>
+              <span className="ngo-eyebrow ngo-mono-label">Verified Field Impact &middot; Since 2010</span>
               <h2 className="shelf-heading" style={{ marginBottom: 0 }}>
                 Proof before pitch.{" "}
                 <span className="muted">Measurable outcomes led by proximate founders.</span>
@@ -289,34 +443,20 @@ export default function HomePage() {
           </div>
 
           <div className="ngo-kpi-grid">
-            <div className="ngo-kpi-card">
-              <div className="ngo-kpi-value">18</div>
-              <div className="ngo-kpi-label">Initiatives Incubated</div>
-              <div className="ngo-kpi-sub">
-                Across Conflict Regions, Education, Youth Leadership &amp; Criminal Justice
+            {IMPACT_KPIS.map((kpi) => (
+              <div key={kpi.label} className="ngo-kpi-card">
+                <div
+                  className="ngo-kpi-value"
+                  data-count-target={kpi.target}
+                  data-count-suffix={kpi.suffix}
+                >
+                  {kpi.target.toLocaleString("en-IN")}
+                  {kpi.suffix}
+                </div>
+                <div className="ngo-kpi-label">{kpi.label}</div>
+                <div className="ngo-kpi-sub">{kpi.sub}</div>
               </div>
-            </div>
-            <div className="ngo-kpi-card">
-              <div className="ngo-kpi-value">11,000+</div>
-              <div className="ngo-kpi-label">Incarcerated Youth Reached</div>
-              <div className="ngo-kpi-sub">
-                Through Project Second Chance, Unlearn, Kunji &amp; prison reform cohorts
-              </div>
-            </div>
-            <div className="ngo-kpi-card">
-              <div className="ngo-kpi-value">8,000+</div>
-              <div className="ngo-kpi-label">Border-Village Residents</div>
-              <div className="ngo-kpi-sub">
-                200+ locally owned enterprises launched in North Kashmir via Project Jazba
-              </div>
-            </div>
-            <div className="ngo-kpi-card">
-              <div className="ngo-kpi-value">6,000+</div>
-              <div className="ngo-kpi-label">Students in 42 Pathshalas</div>
-              <div className="ngo-kpi-sub">
-                16+ years of context-first bridge education, STEM &amp; rural smart classrooms
-              </div>
-            </div>
+            ))}
           </div>
 
           <div className="ngo-trust-strip" aria-label="Institutional compliance and recognition">
@@ -328,9 +468,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SHELF 1: THE PORTFOLIO */}
-      <section className="shelf-section reveal" aria-labelledby="shelf-latest-heading">
+      {/* BAND 3: FLAGSHIP PORTFOLIO SHELF */}
+      <section className="ngo-band-cream shelf-section" aria-labelledby="shelf-latest-heading">
         <div className="container">
+          <span className="ngo-eyebrow ngo-mono-label">Active Ecosystem &middot; 18 Initiatives</span>
           <h2 className="shelf-heading" id="shelf-latest-heading">
             The portfolio.{" "}
             <span className="muted">Ideas born on the frontlines, built to stand on their own.</span>
@@ -362,7 +503,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <div className="apple-card-media">
-                  <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                  <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
                 </div>
                 {item.externalUrl && (
                   <a
@@ -383,146 +524,58 @@ export default function HomePage() {
         </OscillatoryShelf>
       </section>
 
-      {/* SHELF 2: THE TYCIA DIFFERENCE */}
-      <section className="shelf-section reveal" aria-labelledby="shelf-diff-heading">
+      {/* BAND 4: FULL-BLEED DARK FOCUS PILLARS (Atma Contrast Band + Villgro 4-Card Row) */}
+      <section className="ngo-band-dark" aria-labelledby="focus-pillars-heading">
         <div className="container">
-          <h2 className="shelf-heading" id="shelf-diff-heading">
-            The TYCIA difference.{" "}
-            <span className="muted">
-              We don&rsquo;t parachute answers in — we back the builders already there.
-            </span>
+          <span className="ngo-eyebrow ngo-mono-label">Our Focus Areas &middot; Four Themes</span>
+          <h2 className="shelf-heading" id="focus-pillars-heading" style={{ marginBottom: 0 }}>
+            Where we work.{" "}
+            <span className="muted">Structural challenges demanding proximate leadership.</span>
           </h2>
+
+          <div className="ngo-pillar-grid">
+            {FOCUS_PILLARS.map((pillar) => (
+              <Link
+                key={pillar.themeId}
+                to={`/theme?theme=${pillar.themeId}`}
+                className="ngo-pillar-card"
+              >
+                <div>
+                  <span className="ngo-pillar-num">THEME {pillar.num}</span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.desc}</p>
+                </div>
+                <span className="ngo-pillar-link">Explore theme &rarr;</span>
+              </Link>
+            ))}
+          </div>
         </div>
 
-        <OscillatoryShelf modalOpen={Boolean(modalContent)} defaultStride={333}>
-          {/* Lead 400x500 Studio Feature Card */}
-          <Link className="apple-card is-dark" to="/about" style={{ "--card-bg": "#1c1018" }}>
-            <div className="apple-card-copy">
-              <div className="apple-card-eyebrow">Our Conviction</div>
-              <h3 className="apple-card-title">
-                Bet on the person with scars, not the polish of a pitch deck.
-              </h3>
-              <p className="apple-card-sub">
-                Agency over charity. Trust over control &mdash; since October 2010.
-              </p>
-            </div>
-            <div className="apple-card-media">
-              <img src="/assets/img/korku-1.webp" alt="Grassroots field collaboration" loading="lazy" />
-            </div>
-            <span className="apple-card-circle" aria-hidden="true">
-              {ARROW_SVG}
-            </span>
-          </Link>
-
-          {/* Stack Column 1 */}
-          <div className="diff-stack-col">
-            <button
-              className="diff-mini-card tone-cream"
-              type="button"
-              onClick={() => openDiffModal("protagonists")}
-            >
-              <div className="diff-mini-icon">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="8" r="5" />
-                  <path d="M20 21a8 8 0 0 0-16 0" />
-                </svg>
-              </div>
-              <h3>Proximate leaders step forward; TYCIA holds the institutional scaffolding.</h3>
-              <span className="diff-mini-plus" aria-hidden="true">+</span>
-            </button>
-
-            <button
-              className="diff-mini-card tone-sky"
-              type="button"
-              onClick={() => openDiffModal("capital")}
-            >
-              <div className="diff-mini-icon">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2v20" />
-                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                </svg>
-              </div>
-              <h3>USD $5M+ moved patiently into stage-zero grassroots ideas since 2010.</h3>
-              <span className="diff-mini-plus" aria-hidden="true">+</span>
-            </button>
-          </div>
-
-          {/* Stack Column 2 */}
-          <div className="diff-stack-col">
-            <button
-              className="diff-mini-card tone-lilac"
-              type="button"
-              onClick={() => openDiffModal("team")}
-            >
-              <div className="diff-mini-icon">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </div>
-              <h3>56 full-time stewards &amp; 100+ field practitioners turning grit into systems.</h3>
-              <span className="diff-mini-plus" aria-hidden="true">+</span>
-            </button>
-
-            <button
-              className="diff-mini-card tone-mint"
-              type="button"
-              onClick={() => openDiffModal("prison")}
-            >
-              <div className="diff-mini-icon">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-              </div>
-              <h3>11,500+ incarcerated &amp; released lives reclaiming dignity across North India.</h3>
-              <span className="diff-mini-plus" aria-hidden="true">+</span>
-            </button>
-          </div>
-
-          {/* Stack Column 3 */}
-          <div className="diff-stack-col">
-            <button
-              className="diff-mini-card tone-plum"
-              type="button"
-              onClick={() => openDiffModal("pathshala")}
-            >
-              <div className="diff-mini-icon">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                </svg>
-              </div>
-              <h3>6,000+ first-gen children entering classrooms through 42 bridge sites.</h3>
-              <span className="diff-mini-plus" aria-hidden="true">+</span>
-            </button>
-
-            <button
-              className="diff-mini-card tone-peach"
-              type="button"
-              onClick={() => openDiffModal("kashmir")}
-            >
-              <div className="diff-mini-icon">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M3 3v18h18" />
-                  <path d="m19 9-5 5-4-4-3 3" />
-                </svg>
-              </div>
-              <h3>200+ rural &amp; border enterprises sparked along Kupwara&rsquo;s Line of Control.</h3>
-              <span className="diff-mini-plus" aria-hidden="true">+</span>
-            </button>
-          </div>
-        </OscillatoryShelf>
+        <svg className="ngo-section-curve ngo-section-curve--bottom" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 C480,36 960,36 1440,0 L1440,36 L0,36 Z" fill="#ffffff" />
+        </svg>
       </section>
 
-      {/* SECTION 3: HOW WE INCUBATE (SEGMENTED 7-STAGE APPLE SHOWCASE) */}
-      <section className="shelf-section reveal" aria-labelledby="apple-inc-heading">
+      {/* BAND 5: HOW WE INCUBATE — BEFORE / DURING / AFTER + 7-STAGE SHOWCASE */}
+      <section className="ngo-band-white" aria-labelledby="apple-inc-heading">
         <div className="container">
+          <span className="ngo-eyebrow ngo-mono-label">Incubation Architecture &middot; 7 Stages</span>
           <h2 className="shelf-heading" id="apple-inc-heading">
             How we incubate.{" "}
             <span className="muted">From a restless local spark to an independent movement.</span>
           </h2>
+
+          <div className="ngo-phase-grid">
+            {INCUBATION_PHASES.map((p) => (
+              <article key={p.phase} className="ngo-phase-card">
+                <span className="ngo-mono-label" style={{ color: "var(--apple-muted)" }}>
+                  {p.phase}
+                </span>
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+              </article>
+            ))}
+          </div>
 
           <div className="apple-showcase-box">
             <div className="apple-seg-bar" role="tablist">
@@ -539,23 +592,23 @@ export default function HomePage() {
                 </button>
               ))}
             </div>
-            <div className="apple-seg-panel" role="tabpanel">
+            <div className="apple-seg-panel ngo-stage-animate" key={activeSeg} role="tabpanel">
               <div>
-                <div style={{ fontSize: "12px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em", color: "var(--apple-orange)", marginBottom: "6px" }}>
+                <div className="ngo-mono-label" style={{ color: "var(--apple-orange)", marginBottom: "6px" }}>
                   Stage {activeStage.num} of 07
                 </div>
-                <h3 style={{ fontSize: "28px", fontWeight: 600, margin: "0 0 10px", letterSpacing: "-0.02em", color: "var(--apple-ink)" }}>
+                <h3 style={{ fontFamily: "var(--font-editorial)", fontSize: "28px", fontWeight: 500, margin: "0 0 10px", letterSpacing: "-0.02em", color: "var(--apple-ink)" }}>
                   {activeStage.title} &mdash; {activeStage.subtitle}
                 </h3>
                 <p style={{ fontSize: "16px", color: "var(--apple-muted)", margin: "0 0 18px" }}>
                   {activeStage.what}
                 </p>
-                <Link className="link-arrow" to="/how-we-incubate">
+                <Link className="link-arrow" to="/portfolio#incubation">
                   See full 9-point support menu &rsaquo;
                 </Link>
               </div>
               <div className="apple-seg-note">
-                <div style={{ fontSize: "12px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em", color: "var(--apple-muted)", marginBottom: "6px" }}>
+                <div className="ngo-mono-label" style={{ color: "var(--apple-muted)", marginBottom: "6px" }}>
                   Field Precedent
                 </div>
                 <p style={{ fontSize: "15px", color: "var(--apple-ink)", margin: 0 }}>
@@ -567,9 +620,144 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SHELF 4: FIELD STORIES & PERSPECTIVES */}
-      <section className="shelf-section reveal" aria-labelledby="shelf-stories-heading">
+      {/* BAND 6: VOICES FROM THE FRONTLINES (Soft Sage Atma + Villgro Proof Band) */}
+      <section className="ngo-voices-section" aria-label="Voices from the frontlines">
         <div className="container">
+          <span className="ngo-eyebrow ngo-mono-label">Proximate Leadership &middot; Voices from the Field</span>
+          <h2 className="shelf-heading" style={{ marginBottom: 0 }}>
+            Why communities lead.{" "}
+            <span className="muted">Perspectives from the initiatives we back.</span>
+          </h2>
+
+          <div className="ngo-voices-grid">
+            {themes
+              .filter((t) => t.leaderQuote)
+              .slice(0, 3)
+              .map((t) => (
+                <article key={t.id} className="ngo-voice-card">
+                  <blockquote className="ngo-voice-quote">
+                    &ldquo;{t.leaderQuote.quote}&rdquo;
+                  </blockquote>
+                  <div className="ngo-voice-meta">
+                    <strong>{t.leaderQuote.author}</strong>
+                    <span>{t.title}</span>
+                  </div>
+                </article>
+              ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BAND 7: THE TYCIA DIFFERENCE */}
+      <section className="ngo-band-white shelf-section" aria-labelledby="shelf-diff-heading">
+        <div className="container">
+          <span className="ngo-eyebrow ngo-mono-label">Operating Model</span>
+          <h2 className="shelf-heading" id="shelf-diff-heading">
+            The TYCIA difference.{" "}
+            <span className="muted">
+              We don&rsquo;t parachute answers in — we back the builders already there.
+            </span>
+          </h2>
+        </div>
+
+        <OscillatoryShelf modalOpen={Boolean(modalContent)} defaultStride={333}>
+          <Link className="apple-card is-dark" to="/about" style={{ "--card-bg": "#1c1018" }}>
+            <div className="apple-card-copy">
+              <div className="apple-card-eyebrow">Our Conviction</div>
+              <h3 className="apple-card-title">
+                Bet on the person with scars, not the polish of a pitch deck.
+              </h3>
+              <p className="apple-card-sub">
+                Agency over charity. Trust over control &mdash; since October 2010.
+              </p>
+            </div>
+            <div className="apple-card-media">
+              <img src="/assets/img/korku-1.webp" alt="Grassroots field collaboration" loading="lazy" decoding="async" />
+            </div>
+            <span className="apple-card-circle" aria-hidden="true">
+              {ARROW_SVG}
+            </span>
+          </Link>
+
+          <div className="diff-stack-col">
+            <button className="diff-mini-card tone-cream" type="button" onClick={() => openDiffModal("protagonists")}>
+              <div className="diff-mini-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="8" r="5" />
+                  <path d="M20 21a8 8 0 0 0-16 0" />
+                </svg>
+              </div>
+              <h3>Proximate leaders step forward; TYCIA holds the institutional scaffolding.</h3>
+              <span className="diff-mini-plus" aria-hidden="true">+</span>
+            </button>
+
+            <button className="diff-mini-card tone-sky" type="button" onClick={() => openDiffModal("capital")}>
+              <div className="diff-mini-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2v20" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </div>
+              <h3>USD $5M+ moved patiently into stage-zero grassroots ideas since 2010.</h3>
+              <span className="diff-mini-plus" aria-hidden="true">+</span>
+            </button>
+          </div>
+
+          <div className="diff-stack-col">
+            <button className="diff-mini-card tone-lilac" type="button" onClick={() => openDiffModal("team")}>
+              <div className="diff-mini-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3>56 full-time stewards &amp; 100+ field practitioners turning grit into systems.</h3>
+              <span className="diff-mini-plus" aria-hidden="true">+</span>
+            </button>
+
+            <button className="diff-mini-card tone-mint" type="button" onClick={() => openDiffModal("prison")}>
+              <div className="diff-mini-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3>11,500+ incarcerated &amp; released lives reclaiming dignity across North India.</h3>
+              <span className="diff-mini-plus" aria-hidden="true">+</span>
+            </button>
+          </div>
+
+          <div className="diff-stack-col">
+            <button className="diff-mini-card tone-plum" type="button" onClick={() => openDiffModal("pathshala")}>
+              <div className="diff-mini-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <h3>6,000+ first-gen children entering classrooms through 42 bridge sites.</h3>
+              <span className="diff-mini-plus" aria-hidden="true">+</span>
+            </button>
+
+            <button className="diff-mini-card tone-peach" type="button" onClick={() => openDiffModal("kashmir")}>
+              <div className="diff-mini-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 3v18h18" />
+                  <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+              </div>
+              <h3>200+ rural &amp; border enterprises sparked along Kupwara&rsquo;s Line of Control.</h3>
+              <span className="diff-mini-plus" aria-hidden="true">+</span>
+            </button>
+          </div>
+        </OscillatoryShelf>
+      </section>
+
+      {/* BAND 8: STORIES & LEARNING */}
+      <section className="ngo-band-cream shelf-section" aria-labelledby="shelf-stories-heading">
+        <div className="container">
+          <span className="ngo-eyebrow ngo-mono-label">Field Dispatches &amp; Media</span>
           <h2 className="shelf-heading" id="shelf-stories-heading">
             Stories and learning.{" "}
             <span className="muted">Dispatches from classrooms, prison yards, and border cafes.</span>
@@ -588,12 +776,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="apple-card-media">
-              <img
-                src="/assets/img/story-hero.webp"
-                alt="Pathshala founders and learners"
-                loading="lazy"
-                style={{ objectPosition: "center 35%" }}
-              />
+              <img src="/assets/img/story-hero.webp" alt="Pathshala founders and learners" loading="lazy" decoding="async" style={{ objectPosition: "center 35%" }} />
             </div>
             <span className="apple-card-circle" aria-hidden="true">
               {ARROW_SVG}
@@ -625,7 +808,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <div className="apple-card-media">
-                  <img src={cfg.img} alt={post.title} loading="lazy" />
+                  <img src={cfg.img} alt={post.title} loading="lazy" decoding="async" />
                 </div>
                 <span className="apple-card-circle" aria-hidden="true">
                   {PLUS_SVG}
@@ -636,121 +819,123 @@ export default function HomePage() {
         </OscillatoryShelf>
       </section>
 
-      {/* VOICES FROM THE FRONTLINES (Atma + Villgro Social Proof Pattern) */}
-      <section className="ngo-voices-section reveal" aria-label="Voices from the frontlines">
+      {/* BAND 9: GLOBAL RECOGNITION LOGO GRID (FFWD Pattern) & DUAL AUDIENCE CTAS */}
+      <section className="ngo-band-white">
         <div className="container">
-          <span className="ngo-eyebrow">Proximate Leadership &middot; Voices from the Field</span>
+          <span className="ngo-eyebrow ngo-mono-label">Ecosystem Credibility</span>
           <h2 className="shelf-heading" style={{ marginBottom: 0 }}>
-            Why communities lead.{" "}
-            <span className="muted">Perspectives from the initiatives we back.</span>
-          </h2>
-
-          <div className="ngo-voices-grid">
-            {TYCIA_DATA.themes
-              .filter((t) => t.leaderQuote)
-              .slice(0, 3)
-              .map((t) => (
-                <article key={t.id} className="ngo-voice-card">
-                  <blockquote className="ngo-voice-quote">
-                    &ldquo;{t.leaderQuote.quote}&rdquo;
-                  </blockquote>
-                  <div className="ngo-voice-meta">
-                    <strong>{t.leaderQuote.author}</strong>
-                    <span>{t.title}</span>
-                  </div>
-                </article>
-              ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: GLOBAL RECOGNITION & QUICK LINKS */}
-      <section className="shelf-section reveal" style={{ paddingBottom: "36px" }}>
-        <div className="container">
-          <h2 className="shelf-heading">
             Global recognition.{" "}
             <span className="muted">Fellowships backing the courage of our changemakers.</span>
           </h2>
 
-          <div
-            className="logos-strip"
-            style={{ marginBottom: "44px" }}
-            aria-label="Recognition and fellowship institutions"
-          >
-            <img src="/assets/logos/obama.webp" alt="Obama Foundation Scholars" loading="lazy" decoding="async" />
-            <img src="/assets/logos/ashoka.png" alt="Ashoka Fellow" loading="lazy" decoding="async" />
-            <img src="/assets/logos/salzburg.png" alt="Salzburg Global Seminar" loading="lazy" decoding="async" />
-            <img src="/assets/logos/swedish-institute.webp" alt="Swedish Institute" loading="lazy" decoding="async" />
-            <img src="/assets/logos/aif.png" alt="American India Foundation" loading="lazy" decoding="async" />
-            <img src="/assets/logos/amex.png" alt="American Express Leadership Academy" loading="lazy" decoding="async" />
-            <img src="/assets/logos/ted.png" alt="TEDx" loading="lazy" decoding="async" />
+          <div className="ngo-logo-grid" aria-label="Recognition and fellowship institutions">
+            {RECOGNITION_LOGOS.map((logo) => (
+              <div key={logo.alt} className="ngo-logo-tile">
+                <img src={logo.src} alt={logo.alt} loading="lazy" decoding="async" />
+              </div>
+            ))}
           </div>
 
-          <h2 className="shelf-heading" style={{ fontSize: "28px", marginBottom: "16px" }}>
-            <span className="ink">Quick Links</span>
-          </h2>
-          <div className="quick-links-row">
+          <div className="ngo-dual-cta-grid">
+            <div className="ngo-cta-panel ngo-cta-panel--partner">
+              <div>
+                <span className="ngo-mono-label" style={{ color: "var(--apple-wine)" }}>
+                  For Funders &amp; CSR Partners
+                </span>
+                <h3>Co-invest in proximate leadership.</h3>
+                <p>
+                  Partner with TYCIA on multi-year thematic funding, government pilots, research,
+                  or institutional capacity building across India.
+                </p>
+              </div>
+              <div>
+                <Link className="ngo-btn-primary" to="/partner">
+                  Partner With TYCIA &rarr;
+                </Link>
+              </div>
+            </div>
+
+            <div className="ngo-cta-panel ngo-cta-panel--careers">
+              <div>
+                <span className="ngo-mono-label" style={{ color: "var(--ngo-emerald)" }}>
+                  For Builders &amp; Practitioners
+                </span>
+                <h3>Join our team on the ground.</h3>
+                <p>
+                  Explore full-time, remote, hybrid, internship, and advisory roles across Delhi
+                  NCR, Kashmir, Madhya Pradesh, and beyond.
+                </p>
+              </div>
+              <div>
+                <Link
+                  className="ngo-btn-primary"
+                  to="/careers"
+                  style={{ background: "#14532d", borderColor: "#14532d" }}
+                >
+                  View Open Roles &rarr;
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="quick-links-row" style={{ marginTop: "40px" }}>
             <Link className="quick-pill" to="/portfolio">All 18 Initiatives &#8599;</Link>
             <Link className="quick-pill" to="/about">About &amp; Theory of Change &#8599;</Link>
-            <Link className="quick-pill" to="/people">Changemakers &amp; Team &#8599;</Link>
-            <Link className="quick-pill" to="/partner">CSR &amp; Institutional Partnerships &#8599;</Link>
-            <Link className="quick-pill" to="/support">Support TYCIA &amp; Disclosures &#8599;</Link>
+            <Link className="quick-pill" to="/people">People &amp; Team &#8599;</Link>
+            <Link className="quick-pill" to="/insights">Insights &amp; Media &#8599;</Link>
+            <Link className="quick-pill" to="/support">Support &amp; Disclosures &#8599;</Link>
           </div>
         </div>
       </section>
 
-      {/* Apple-Style Reader Modal */}
-      <dialog
-        ref={dialogRef}
-        className="article-modal"
-        id="home-reader-modal"
-        aria-labelledby="hr-title"
-        onCancel={(e) => {
-          e.preventDefault();
-          setModalContent(null);
-        }}
-        onClick={(e) => {
-          if (e.target === dialogRef.current) setModalContent(null);
-        }}
-      >
-        {modalContent && (
-          <>
-            <div className="modal-head">
+      {/* Clean Centered Reader Modal */}
+      {modalContent && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="hr-title"
+          onClick={() => setModalContent(null)}
+        >
+          <div
+            className="bg-white rounded-[24px] max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-black/8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 p-6 pb-4 border-b border-black/8">
               <div>
-                <div
-                  id="hr-meta"
-                  style={{ fontSize: "12px", fontWeight: 600, color: "var(--apple-wine)", marginBottom: "4px" }}
-                >
+                <div className="ngo-mono-label" style={{ color: "var(--apple-wine)", marginBottom: "6px" }}>
                   {modalContent.meta}
                 </div>
-                <h2 id="hr-title" style={{ fontSize: "24px", margin: 0 }}>
+                <h2 id="hr-title" style={{ fontFamily: "var(--font-editorial)", fontSize: "26px", fontWeight: 500, margin: 0, color: "var(--apple-ink)" }}>
                   {modalContent.title}
                 </h2>
               </div>
               <button
-                className="modal-close"
                 type="button"
                 aria-label="Close"
                 onClick={() => setModalContent(null)}
+                className="w-9 h-9 rounded-full bg-[#f5f5f7] hover:bg-black/10 flex items-center justify-center text-lg text-[#1d1d1f] shrink-0 cursor-pointer"
               >
                 &times;
               </button>
             </div>
-            <div className="modal-body" id="hr-body">
+            <div className="p-6 overflow-y-auto space-y-4 text-[15px] text-[#424245] leading-relaxed">
               {modalContent.body.map((p, idx) => (
-                <p key={idx}>{p}</p>
+                <p key={idx} className="m-0">
+                  {p}
+                </p>
               ))}
               {modalContent.link && (
-                <p style={{ marginTop: "20px" }}>
+                <div className="pt-2">
                   <Link className="link-arrow" to={modalContent.link.to}>
                     {modalContent.link.label} &rsaquo;
                   </Link>
-                </p>
+                </div>
               )}
             </div>
-          </>
-        )}
-      </dialog>
-    </>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
