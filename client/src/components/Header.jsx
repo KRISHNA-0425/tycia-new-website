@@ -5,7 +5,6 @@ const NAV_ITEMS = [
   { label: "Home", to: "/" },
   { label: "About TYCIA", to: "/about" },
   { label: "Our Portfolio", to: "/portfolio" },
-  { label: "How We Incubate", to: "/how-we-incubate" },
   { label: "People", to: "/people" },
   { label: "Insights & Stories", to: "/insights" },
   { label: "Partner With Us", to: "/partner" },
@@ -37,7 +36,7 @@ export default function Header() {
         <Link className="brand-link" to="/" aria-label="TYCIA Foundation — Home">
           <span className="brand-logo-wrap">
             <img
-              src="/assets/logos/tycia-logo.png"
+              src="/assets/logos/TYCIA logo-Black.png"
               alt="TYCIA Foundation logo"
               width="44"
               height="49"

@@ -41,7 +41,7 @@ function TyciaCircleEmblem() {
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="w-36 h-36 md:w-44 md:h-44 rounded-full bg-white shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-black/5 flex items-center justify-center p-6">
           <img
-            src="/assets/logos/tycia-logo.png"
+            src="/assets/logos/TYCIA logo-Black.png"
             alt="TYCIA Foundation"
             className="w-full h-full object-contain"
           />

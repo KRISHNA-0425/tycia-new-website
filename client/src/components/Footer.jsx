@@ -45,7 +45,7 @@ export default function Footer() {
           <div className="footer-crumb">
             <div className="footer-crumb-left">
               <span className="footer-crumb-badge">
-                <img src="/assets/logos/tycia-logo.png" alt="TYCIA mark" />
+                <img src="/assets/logos/TYCIA logo-White.png" alt="TYCIA mark" />
               </span>
               <span>&rsaquo;</span>
               <span>TYCIA Foundation Portfolio</span>
@@ -59,7 +59,7 @@ export default function Footer() {
             <div className="footer-col">
               <div className="footer-brand">
                 <div className="footer-logo-box">
-                  <img src="/assets/logos/tycia-logo.png" alt="TYCIA Foundation logo" />
+                  <img src="/assets/logos/TYCIA logo-White.png" alt="TYCIA Foundation logo" />
                 </div>
                 <div>
                   <div className="font-[var(--font-display)] text-[15px] font-bold text-white">

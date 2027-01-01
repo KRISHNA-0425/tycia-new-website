@@ -175,7 +175,7 @@ export default function HomePage() {
               </div>
               <div className="store-help-item">
                 <div className="store-help-avatar" style={{ background: "#ffffff", padding: "5px" }}>
-                  <img src="/assets/logos/tycia-logo.png" alt="TYCIA emblem" style={{ objectFit: "contain" }} />
+                  <img src="/assets/logos/TYCIA logo-Black.png" alt="TYCIA emblem" style={{ objectFit: "contain" }} />
                 </div>
                 <div>
                   <strong>Inside our 7-stage model</strong>
