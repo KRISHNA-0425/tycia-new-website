@@ -1,36 +1,99 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useForm } from "react-hook-form";
+
+const CONTACT_EMAIL = "tyciafoundation@gmail.com";
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "").trim();
 
 export default function PartnerPage() {
-  const [name, setName] = useState("");
-  const [org, setOrg] = useState("");
-  const [email, setEmail] = useState("");
-  const [area, setArea] = useState("");
-  const [msg, setMsg] = useState("");
-  const [feedback, setFeedback] = useState({ error: false, text: "" });
+  const [submitState, setSubmitState] = useState({ status: "idle", text: "" });
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    defaultValues: {
+      name: "",
+      org: "",
+      email: "",
+      area: "",
+      msg: "",
+      botcheck: false,
+    },
+  });
 
   useEffect(() => {
     document.title = "Partner With Us — TYCIA Foundation";
   }, []);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!name.trim() || !email.trim() || !area || !msg.trim()) {
-      setFeedback({
-        error: true,
-        text: "Please complete all required fields before submitting.",
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      window.prompt("Copy TYCIA's email address:", CONTACT_EMAIL);
+    }
+  };
+
+  const onSubmit = async (data) => {
+    setSubmitState({ status: "idle", text: "" });
+
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setSubmitState({
+        status: "unconfigured",
+        text: `Online form delivery isn't activated yet (missing Web3Forms key). Please copy ${CONTACT_EMAIL} or click the email address on the left to reach our team.`,
       });
       return;
     }
-    const subject = encodeURIComponent(`[TYCIA Partnership] ${area} — ${name.trim()}`);
-    const body = encodeURIComponent(
-      `Name: ${name.trim()}\nOrganisation: ${org.trim() || "N/A"}\nEmail: ${email.trim()}\nPathway: ${area}\n\nMessage:\n${msg.trim()}`
-    );
-    setFeedback({
-      error: false,
-      text: "Enquiry validated! Opening your email client to send directly to tyciafoundation@gmail.com.",
-    });
-    window.location.href = `mailto:tyciafoundation@gmail.com?subject=${subject}&body=${body}`;
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `[TYCIA Partnership] ${data.area} — ${data.name.trim()}`,
+          from_name: "TYCIA Foundation Website",
+          replyto: data.email.trim(),
+          name: data.name.trim(),
+          organisation: data.org.trim() || "N/A",
+          email: data.email.trim(),
+          pathway: data.area,
+          message: data.msg.trim(),
+          botcheck: data.botcheck,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        reset();
+        setSubmitState({
+          status: "success",
+          text: "Enquiry sent successfully. Our Delhi office team will get back to you shortly.",
+        });
+      } else {
+        setSubmitState({
+          status: "error",
+          text:
+            result.message ||
+            `Couldn't send your enquiry right now. Please try again or email ${CONTACT_EMAIL} directly.`,
+        });
+      }
+    } catch {
+      setSubmitState({
+        status: "error",
+        text: `Network error while sending. Please check your connection or email ${CONTACT_EMAIL} directly.`,
+      });
+    }
   };
 
   return (
@@ -112,19 +175,47 @@ export default function PartnerPage() {
             </p>
             <div className="prop-box" style={{ marginTop: "1.25rem", padding: "1.3rem" }}>
               <h3 style={{ fontSize: "1.02rem", marginBottom: "0.5rem" }}>Direct Office Contact</h3>
-              <p style={{ fontSize: "0.9rem", color: "var(--ink-secondary)", margin: 0 }}>
-                <strong>Email:</strong>{" "}
-                <a href="mailto:tyciafoundation@gmail.com">tyciafoundation@gmail.com</a>
-                <br />
-                <strong>Phone:</strong> <a href="tel:+919999481241">+91 99994 81241</a> /{" "}
-                <a href="tel:+919871192983">+91 98711 92983</a>
-                <br />
-                <strong>Address:</strong> N-33, 2nd Floor, Green Park Extension, New Delhi – 110016
-              </p>
+              <div style={{ fontSize: "0.9rem", color: "var(--ink-secondary)", lineHeight: 1.7 }}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span>
+                    <strong>Email:</strong>{" "}
+                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-white text-[#1d1d1f] border border-black/12 hover:border-[#810831]/40 hover:text-[#810831] transition-colors cursor-pointer"
+                  >
+                    {copiedEmail ? "Copied!" : "Copy email"}
+                  </button>
+                </div>
+                <div>
+                  <strong>Phone:</strong> <a href="tel:+919999481241">+91 99994 81241</a> /{" "}
+                  <a href="tel:+919871192983">+91 98711 92983</a>
+                </div>
+                <div>
+                  <strong>Address:</strong> N-33, 2nd Floor, Green Park Extension, New Delhi – 110016
+                </div>
+              </div>
             </div>
           </div>
 
-          <form className="prop-box" style={{ padding: "1.5rem" }} onSubmit={handleSubmit} noValidate>
+          <form
+            className="prop-box"
+            style={{ padding: "1.5rem" }}
+            onSubmit={handleSubmit(onSubmit)}
+            noValidate
+          >
+            {/* Hidden spam honeypot field supported by Web3Forms */}
+            <input
+              type="checkbox"
+              tabIndex={-1}
+              autoComplete="off"
+              className="hidden"
+              style={{ display: "none" }}
+              {...register("botcheck")}
+            />
+
             <div className="form-grid">
               <div>
                 <label htmlFor="p-name" style={{ display: "block", fontSize: "0.84rem", fontWeight: 600, marginBottom: "0.35rem" }}>
@@ -134,12 +225,20 @@ export default function PartnerPage() {
                   className="form-control"
                   id="p-name"
                   type="text"
-                  required
                   placeholder="Your name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  aria-invalid={Boolean(errors.name)}
+                  {...register("name", {
+                    required: "Please enter your full name.",
+                    minLength: { value: 2, message: "Name must be at least 2 characters." },
+                  })}
                 />
+                {errors.name && (
+                  <p role="alert" className="text-xs font-medium text-[#b64400] mt-1 mb-0">
+                    {errors.name.message}
+                  </p>
+                )}
               </div>
+
               <div>
                 <label htmlFor="p-org" style={{ display: "block", fontSize: "0.84rem", fontWeight: 600, marginBottom: "0.35rem" }}>
                   Organisation / Initiative
@@ -149,10 +248,10 @@ export default function PartnerPage() {
                   id="p-org"
                   type="text"
                   placeholder="Optional"
-                  value={org}
-                  onChange={(e) => setOrg(e.target.value)}
+                  {...register("org")}
                 />
               </div>
+
               <div>
                 <label htmlFor="p-email" style={{ display: "block", fontSize: "0.84rem", fontWeight: 600, marginBottom: "0.35rem" }}>
                   Email Address *
@@ -161,12 +260,23 @@ export default function PartnerPage() {
                   className="form-control"
                   id="p-email"
                   type="email"
-                  required
                   placeholder="you@organisation.org"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  aria-invalid={Boolean(errors.email)}
+                  {...register("email", {
+                    required: "Please enter your email address.",
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: "Please enter a valid email address.",
+                    },
+                  })}
                 />
+                {errors.email && (
+                  <p role="alert" className="text-xs font-medium text-[#b64400] mt-1 mb-0">
+                    {errors.email.message}
+                  </p>
+                )}
               </div>
+
               <div>
                 <label htmlFor="p-area" style={{ display: "block", fontSize: "0.84rem", fontWeight: 600, marginBottom: "0.35rem" }}>
                   Area of Interest *
@@ -174,9 +284,10 @@ export default function PartnerPage() {
                 <select
                   className="form-control"
                   id="p-area"
-                  required
-                  value={area}
-                  onChange={(e) => setArea(e.target.value)}
+                  aria-invalid={Boolean(errors.area)}
+                  {...register("area", {
+                    required: "Please choose a collaboration pathway.",
+                  })}
                 >
                   <option value="">Select a pathway</option>
                   <option>CSR / Philanthropic Co-Investment</option>
@@ -186,7 +297,13 @@ export default function PartnerPage() {
                   <option>Community Leader Conversation</option>
                   <option>Speaking / Workshop Invitation</option>
                 </select>
+                {errors.area && (
+                  <p role="alert" className="text-xs font-medium text-[#b64400] mt-1 mb-0">
+                    {errors.area.message}
+                  </p>
+                )}
               </div>
+
               <div className="form-full">
                 <label htmlFor="p-msg" style={{ display: "block", fontSize: "0.84rem", fontWeight: 600, marginBottom: "0.35rem" }}>
                   Message *
@@ -195,30 +312,56 @@ export default function PartnerPage() {
                   className="form-control"
                   id="p-msg"
                   rows="4"
-                  required
                   placeholder="Share context on your enquiry, geography, or portfolio theme of interest..."
-                  value={msg}
-                  onChange={(e) => setMsg(e.target.value)}
+                  aria-invalid={Boolean(errors.msg)}
+                  {...register("msg", {
+                    required: "Please share a short message about your enquiry.",
+                    minLength: { value: 10, message: "Please enter at least 10 characters." },
+                  })}
                 />
+                {errors.msg && (
+                  <p role="alert" className="text-xs font-medium text-[#b64400] mt-1 mb-0">
+                    {errors.msg.message}
+                  </p>
+                )}
               </div>
             </div>
+
+            {submitState.text && (
+              <div
+                role="status"
+                aria-live="polite"
+                className={`mt-4 rounded-[12px] border px-4 py-3 text-sm font-medium ${
+                  submitState.status === "success"
+                    ? "bg-[#eef6f2] border-[#14532d]/20 text-[#14532d]"
+                    : "bg-[#fdf2f6] border-[#810831]/20 text-[#810831]"
+                }`}
+              >
+                <p className="m-0">{submitState.text}</p>
+                {submitState.status !== "success" && (
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="mt-2 inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold bg-white text-[#1d1d1f] border border-black/12 hover:border-[#810831]/40 hover:text-[#810831] transition-colors cursor-pointer"
+                  >
+                    {copiedEmail ? "Email copied!" : `Copy ${CONTACT_EMAIL}`}
+                  </button>
+                )}
+              </div>
+            )}
+
             <div style={{ marginTop: "1rem", display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
-              <button className="btn btn-primary" type="submit">
-                Prepare Enquiry Email
+              <button
+                className="btn btn-primary"
+                type="submit"
+                disabled={isSubmitting}
+                style={isSubmitting ? { opacity: 0.7, cursor: "wait" } : undefined}
+              >
+                {isSubmitting ? "Sending enquiry..." : "Send Partnership Enquiry"}
               </button>
-              {feedback.text && (
-                <span
-                  role="status"
-                  aria-live="polite"
-                  style={{
-                    fontSize: "0.86rem",
-                    fontWeight: 600,
-                    color: feedback.error ? "var(--accent-warm)" : "var(--accent-primary)",
-                  }}
-                >
-                  {feedback.text}
-                </span>
-              )}
+              <span className="text-xs text-[#6e6e73]">
+                Sent directly without leaving this page.
+              </span>
             </div>
           </form>
         </div>
