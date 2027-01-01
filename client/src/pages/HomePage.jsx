@@ -239,6 +239,62 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* IMPACT PROOF BAND (Atma + Villgro + FFWD Pattern) */}
+      <section className="ngo-impact-band" aria-label="Verified field impact">
+        <div className="container">
+          <div className="ngo-impact-header">
+            <div>
+              <span className="ngo-eyebrow">Verified Field Impact &middot; Since 2010</span>
+              <h2 className="shelf-heading" style={{ marginBottom: 0 }}>
+                Proof before pitch.{" "}
+                <span className="muted">Measurable outcomes led by proximate founders.</span>
+              </h2>
+            </div>
+            <Link className="link-arrow" to="/portfolio">
+              Explore all 18 initiatives &rsaquo;
+            </Link>
+          </div>
+
+          <div className="ngo-kpi-grid">
+            <div className="ngo-kpi-card">
+              <div className="ngo-kpi-value">18</div>
+              <div className="ngo-kpi-label">Initiatives Incubated</div>
+              <div className="ngo-kpi-sub">
+                Across Conflict Regions, Education, Youth Leadership &amp; Criminal Justice
+              </div>
+            </div>
+            <div className="ngo-kpi-card">
+              <div className="ngo-kpi-value">11,000+</div>
+              <div className="ngo-kpi-label">Incarcerated Youth Reached</div>
+              <div className="ngo-kpi-sub">
+                Through Project Second Chance, Unlearn, Kunji &amp; prison reform cohorts
+              </div>
+            </div>
+            <div className="ngo-kpi-card">
+              <div className="ngo-kpi-value">8,000+</div>
+              <div className="ngo-kpi-label">Border-Village Residents</div>
+              <div className="ngo-kpi-sub">
+                200+ locally owned enterprises launched in North Kashmir via Project Jazba
+              </div>
+            </div>
+            <div className="ngo-kpi-card">
+              <div className="ngo-kpi-value">6,000+</div>
+              <div className="ngo-kpi-label">Students in 42 Pathshalas</div>
+              <div className="ngo-kpi-sub">
+                16+ years of context-first bridge education, STEM &amp; rural smart classrooms
+              </div>
+            </div>
+          </div>
+
+          <div className="ngo-trust-strip" aria-label="Institutional compliance and recognition">
+            <span className="ngo-trust-pill">&#10003; Registered 2011</span>
+            <span className="ngo-trust-pill">&#10003; 12A &amp; 80G Compliant</span>
+            <span className="ngo-trust-pill">&#10003; FCRA &amp; CSR-1 Eligible</span>
+            <span className="ngo-trust-pill">&#10003; Ashoka, Obama, Swedish &amp; AIF Fellows</span>
+          </div>
+        </div>
+      </section>
+
       {/* SHELF 1: THE PORTFOLIO */}
       <section className="shelf-section reveal" aria-labelledby="shelf-latest-heading">
         <div className="container">
@@ -545,6 +601,34 @@ export default function HomePage() {
             );
           })}
         </OscillatoryShelf>
+      </section>
+
+      {/* VOICES FROM THE FRONTLINES (Atma + Villgro Social Proof Pattern) */}
+      <section className="ngo-voices-section reveal" aria-label="Voices from the frontlines">
+        <div className="container">
+          <span className="ngo-eyebrow">Proximate Leadership &middot; Voices from the Field</span>
+          <h2 className="shelf-heading" style={{ marginBottom: 0 }}>
+            Why communities lead.{" "}
+            <span className="muted">Perspectives from the initiatives we back.</span>
+          </h2>
+
+          <div className="ngo-voices-grid">
+            {TYCIA_DATA.themes
+              .filter((t) => t.leaderQuote)
+              .slice(0, 3)
+              .map((t) => (
+                <article key={t.id} className="ngo-voice-card">
+                  <blockquote className="ngo-voice-quote">
+                    &ldquo;{t.leaderQuote.quote}&rdquo;
+                  </blockquote>
+                  <div className="ngo-voice-meta">
+                    <strong>{t.leaderQuote.author}</strong>
+                    <span>{t.title}</span>
+                  </div>
+                </article>
+              ))}
+          </div>
+        </div>
       </section>
 
       {/* SECTION 5: GLOBAL RECOGNITION & QUICK LINKS */}
