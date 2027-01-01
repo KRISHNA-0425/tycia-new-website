@@ -240,7 +240,7 @@ textarea:focus-visible {
   bottom: 14px;
   height: 2px;
   border-radius: 99px;
-  background: linear-gradient(90deg, var(--apple-wine), var(--apple-blue-btn));
+  background: linear-gradient(90deg, var(--apple-wine), var(--apple-orange));
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.28s var(--apple-ease-out);
@@ -2844,4 +2844,320 @@ dialog.article-modal::backdrop {
     right: 12px;
     max-width: none;
   }
+}
+
+/* ==========================================================================
+   Global Shell Harmonization, Progress Bar & Full-Bleed NGO Sections
+   ========================================================================== */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 300;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--apple-wine), var(--apple-orange), var(--ngo-emerald));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.site-header {
+  background: var(--ngo-cream);
+}
+
+.site-header.is-scrolled {
+  background: rgba(251, 248, 241, 0.88);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+.page-hero {
+  background: var(--ngo-cream);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* FFWD-inspired context-colored announcement tones */
+.ngo-announcement-bar.is-wine { background: var(--apple-wine); }
+.ngo-announcement-bar.is-emerald { background: #14532d; }
+.ngo-announcement-bar.is-amber { background: #7c2d12; }
+
+/* FFWD-style monospace metadata (zero-latency system stack) */
+.ngo-mono-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Alternating surface rhythm */
+.ngo-band-white {
+  background: #ffffff;
+  padding: var(--space-16) 0;
+}
+
+.ngo-band-cream {
+  background: var(--ngo-cream);
+  padding: var(--space-16) 0;
+  position: relative;
+}
+
+.ngo-band-dark {
+  background: linear-gradient(145deg, #1c1018 0%, #2a1020 55%, #18181b 100%);
+  color: #ffffff;
+  padding: var(--space-20) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ngo-band-dark .ngo-eyebrow {
+  color: #fda4af;
+}
+
+.ngo-band-dark .shelf-heading {
+  color: #ffffff;
+}
+
+.ngo-band-dark .shelf-heading .muted {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.ngo-section-curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 36px;
+  pointer-events: none;
+}
+
+.ngo-section-curve--bottom { bottom: -1px; }
+.ngo-section-curve--top { top: -1px; }
+
+/* Villgro-inspired 4-column Focus Pillars */
+.ngo-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.ngo-pillar-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 3px solid #f43f5e;
+  border-radius: 20px;
+  padding: var(--space-6);
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.ngo-pillar-card:nth-child(2) { border-top-color: #fb923c; }
+.ngo-pillar-card:nth-child(3) { border-top-color: #34d399; }
+.ngo-pillar-card:nth-child(4) { border-top-color: #60a5fa; }
+
+.ngo-pillar-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ngo-pillar-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.ngo-pillar-card h3 {
+  font-family: var(--font-editorial);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: var(--space-2) 0 var(--space-2);
+  color: #ffffff;
+}
+
+.ngo-pillar-card p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.74);
+  margin: 0;
+}
+
+.ngo-pillar-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fde68a;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Atma-inspired Before / During / After Incubation Journey */
+.ngo-phase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.ngo-phase-card {
+  position: relative;
+  background: var(--ngo-cream);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 3px solid var(--apple-wine);
+  border-radius: 16px;
+  padding: var(--space-6);
+}
+
+.ngo-phase-card:nth-child(2) {
+  background: var(--ngo-ice);
+  border-top-color: #1d4ed8;
+}
+
+.ngo-phase-card:nth-child(3) {
+  background: var(--ngo-sage);
+  border-top-color: var(--ngo-emerald);
+}
+
+.ngo-phase-card h3 {
+  font-family: var(--font-editorial);
+  font-size: 22px;
+  font-weight: 500;
+  margin: var(--space-2) 0;
+  color: var(--apple-ink);
+}
+
+.ngo-phase-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--apple-eyebrow);
+  margin: 0;
+}
+
+/* FFWD-inspired Bordered Partner & Recognition Logo Grid */
+.ngo-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-8) 0 var(--space-10);
+}
+
+.ngo-logo-tile {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  padding: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ngo-logo-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(129, 8, 49, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.ngo-logo-tile img {
+  max-height: 44px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.78;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.ngo-logo-tile:hover img {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+/* Dual Audience Routing CTA Cards (FFWD + Villgro Pattern) */
+.ngo-dual-cta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-12);
+}
+
+.ngo-cta-panel {
+  border-radius: 24px;
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.ngo-cta-panel--partner {
+  background: var(--ngo-cream);
+  border-top: 3px solid var(--apple-wine);
+}
+
+.ngo-cta-panel--careers {
+  background: var(--ngo-sage);
+  border-top: 3px solid var(--ngo-emerald);
+}
+
+.ngo-cta-panel h3 {
+  font-family: var(--font-editorial);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: var(--space-2) 0 var(--space-2);
+  color: var(--apple-ink);
+}
+
+.ngo-cta-panel p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--apple-eyebrow);
+  margin: 0;
+  max-width: 46ch;
+}
+
+/* Subtle panel transition for 7-stage showcase */
+@keyframes ngoFadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ngo-stage-animate {
+  animation: ngoFadeSlide 0.35s ease;
+}
+
+/* Enhanced hero photo gentle parallax wrapper */
+.ngo-hero-photo img {
+  will-change: transform;
+}
+
+@media (max-width: 1080px) {
+  .ngo-pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ngo-logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .ngo-phase-grid,
+  .ngo-dual-cta-grid { grid-template-columns: 1fr; }
+  .ngo-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ngo-pillar-grid { grid-template-columns: 1fr; }
 }
